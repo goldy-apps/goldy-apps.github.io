@@ -29,3 +29,20 @@
 - [goldy-compact-nav.css](https://github.com/goldy-apps/marketing/blob/31076263ee615f02befe15431ee10c737b29528f/goldy-compact-nav.css) · blob `6e68d611a9f1772350dd8a73bc76d543e0bc4947`
 - [marketing-v1.css](https://github.com/goldy-apps/marketing/blob/31076263ee615f02befe15431ee10c737b29528f/marketing-v1.css) · blob `d170affead3d21dea7de5e72d6fa8f8f8e1a3d68`
 - [goldy-header.js](https://github.com/goldy-apps/marketing/blob/31076263ee615f02befe15431ee10c737b29528f/goldy-header.js) · blob `f3c3568c18b98182e522874a16405f3655833dbe`
+
+
+## 通用模板——使用指引、分享、账号与注册（生理期母版）
+
+GA-FIRST / GA-SHARE / GA-INSTALL / GA-ACCOUNT / GA-REGISTER / GA-SETTINGS 对应 [通用规则本](GOLDY-APPS-COMMON-RULES.md) 同名章节。现阶段固定真实源码参考，不另行重写、复制或跨应用发布；用户还有待确认调整。1016 已验收安装指引和当前首次使用/账号实现应区分；当前所有跨应用适配尚未验收。
+
+固定来源：[period dc230dd6e1ca0817e10b94828fa77fb0920cf2b5](https://github.com/goldy-apps/period/tree/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5)。
+
+- [index.html](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/index.html) · blob `3c47024fa5a18978c37df8800b2e79fdfa9c14f3` — 真实依赖加载顺序、主题与入口。
+- [goldy-header.js](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-header.js) · blob `8314390c10aea1d3fee88ac434c1b461549f842c` — 首次指引、分享、设备路径、语言、主题、账号页面切换和设置适配。
+- [goldy-header.css](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-header.css) · blob `94f3102784bdaffe1dfa4671a2a56653d8c0d666` — 窗口与安装指引基础样式。
+- [goldy-marketing-ui.css](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-marketing-ui.css) · blob `e7d927418ae0c0f7ec66cb477c1287babd4ef359` — 生理期实际首次页与注册页面样式（历史文件名不代表营销母版）。
+- [goldy-marketing-account-ui.css](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-marketing-account-ui.css) · blob `bed2a3a164f1a82e013066108671adc276ce06f0` — 生理期实际账号样式及独立入口高度例外。
+- [goldy-period-account.js](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-period-account.js) · blob `0490470d5246c8783b074820acbab4720e9d1d9b` — 实际账号表单、Firebase 身份校验与邮箱验证；不得直接照搬业务数据声明。
+- [goldy-language-hint.js](https://github.com/goldy-apps/period/blob/dc230dd6e1ca0817e10b94828fa77fb0920cf2b5/goldy-language-hint.js) · blob `5e1e9b88266c4cfd82d92c76fbacb40bc8ab346f` — 未选语言点击锁定控件时的提示及选择后消失。
+
+接入时抽取实际指引模块与组件级 CSS，替换应用专属品牌、链接、主题和真实账号/设置适配器；保留业务数据、既有存储、正式安装身份与授权边界。不要整体覆盖现有 header.js，不要引入营销专属选择器/历史覆盖导致表头回退。未开放账号不得伪造真实注册；注册、验证、登录与隐私声明按应用真实能力配置。保留已定稿通用表头与 GA-PAGE-BG，不用1号主体背景替代指引纯白底。
