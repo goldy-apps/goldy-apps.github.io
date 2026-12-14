@@ -83,3 +83,34 @@ body[data-goldy-common-shell] [data-goldy-main-nav]>:is(button,a):is(.active,[ar
 body[data-goldy-common-shell] [data-goldy-main-nav] svg{width:23px!important;height:23px!important;stroke:currentColor!important;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
 body[data-goldy-common-shell] [data-goldy-main-nav] [data-goldy-nav-icon]{font-size:23px!important;line-height:23px!important;color:inherit!important}
 body[data-goldy-common-shell] [data-goldy-main-nav] [data-goldy-nav-label]{font-size:12px!important;line-height:1.45!important;font-weight:inherit!important;color:inherit!important}
+
+
+/* GA-PAGE-BG | 1号浅度 / Level 1. Separate page surface, never change component palette.
+   2026-12-13 approved reference: gold #FFFDF8. Other hues are derived, not locked.
+   Integration: map --goldy-theme-base to the CURRENT palette's solid representative color
+   if --ga-deep / --gh-selected are not already the active palette. 
+   Set data-goldy-active-theme="gold" only for the actual current gold theme.
+   Change/remove this attribute in the existing theme-switch handler.
+   Opt out of this page layer only for explicitly approved special scenes:
+   data-goldy-page-bg="preserve". Mark real page-surface wrappers (not cards/header/nav)
+   with data-goldy-page-surface; remove conflicting legacy page-background declarations. */
+body[data-goldy-common-shell] {
+  --goldy-page-bg: #fff;
+}
+@supports (color: color-mix(in srgb, white 96%, black 4%)) {
+  body[data-goldy-common-shell] {
+    --goldy-page-bg: color-mix(in srgb, #fff 96%, var(--goldy-theme-base, var(--ga-deep, var(--gh-selected, #fff))) 4%);
+  }
+}
+body[data-goldy-common-shell][data-goldy-active-theme="gold"] {
+  --goldy-page-bg: #FFFDF8;
+}
+/* Keep the canvas and normal page surface near white, without changing the header,
+   card, dialog, button, selected state, navigation or semantic-color variables. */
+html:has(> body[data-goldy-common-shell]:not([data-goldy-page-bg="preserve"])) {
+  background: transparent !important;
+}
+body[data-goldy-common-shell]:not([data-goldy-page-bg="preserve"]),
+body[data-goldy-common-shell]:not([data-goldy-page-bg="preserve"]) [data-goldy-page-surface] {
+  background: var(--goldy-page-bg) !important;
+}
