@@ -47,8 +47,8 @@ GA-FIRST / GA-SHARE / GA-INSTALL / GA-ACCOUNT / GA-REGISTER / GA-SETTINGS 对应
 
 接入时抽取实际指引模块与组件级 CSS，替换应用专属品牌、链接、主题和真实账号/设置适配器；保留业务数据、既有存储、正式安装身份与授权边界。不要整体覆盖现有 header.js，不要引入营销专属选择器/历史覆盖导致表头回退。未开放账号不得伪造真实注册；注册、验证、登录与隐私声明按应用真实能力配置。保留已定稿通用表头与 GA-PAGE-BG，不用1号主体背景替代指引纯白底。
 
-### GA-SHARE / GA-INSTALL 最新调整（2026-12-15）
+### GA-SHARE / GA-INSTALL 用户验收定稿（2026-12-15）
 
-- [紧凑分享菜单 CSS](common-code/onboarding/goldy-share-menu.css)：224px 自适应浮层，15px 标题、14px 操作、11px 灰字复制反馈及成功勾，真实反馈状态；仅修改分享菜单，不影响表头、时间、注册或其他弹窗。
-- [指引逻辑定点迁移脚本](common-code/onboarding/apply-share-guide.mjs)：基于生理期和营销当前实际 goldy-header.js 的相同结构，分离自动和主动指引，保留两个分享入口，修复浮层边界、复制状态。运行 `node apply-share-guide.mjs path/to/goldy-header.js` 对目标候选源码定点修改，旧代码不匹配即停止。CSS 在原 header 样式之后引入或追加。不要用旧版完整 header.js 覆盖最新业务源码。两个现有源码均通过14处唯一匹配的静态迁移检查；未进行实际浏览器或真机测试。
-- 桌面模式仅阻止自动弹窗；手动入口照常渲染完整指导，保留真实系统安装能力判断，不在独立模式调用 native prompt。修复不等同应用上线；本次只更新主站通用模板及规则。
+- [通用分享菜单 CSS](common-code/onboarding/goldy-share-menu.css)：直接提取用户确认的营销 20261215-0909 代码（[固定发布源码](https://github.com/goldy-apps/marketing/tree/817eafe04a16abf4e2e898f6a65186414dbb02f9)），仅将主题与语言选择器通用化。170px左对齐白框、1号浅底描边按钮、真实选中加深、11px灰字小勾反馈。
+- [定点迁移脚本](common-code/onboarding/apply-share-guide.mjs)：按已确认营销实际代码修正分享菜单与主动安装指引；运行 `node apply-share-guide.mjs path/to/goldy-header.js`，旧源码不匹配停止，已经集成的应用不得重复执行。保留原有品牌、账号、设置和安装流程。用 `data-goldy-active-theme` 映射当前主题（不锁定其他应用色相）；必要时用 `--goldy-page-bg` 和 `--goldy-share-active` 提供当前主题颜色。CSS 后加载以替换旧样式。
+- 已用原营销源码逐字重建已确认的 JS；营销 0909 分享菜单由用户确认。其他 App 未授权同步发布，不宣称已验收。桌面独立模式仅阻止自动弹出，主动入口保留，Android 不调用不可用原生安装提示。
