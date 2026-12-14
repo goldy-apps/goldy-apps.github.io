@@ -57,3 +57,7 @@ GA-FIRST / GA-SHARE / GA-INSTALL / GA-ACCOUNT / GA-REGISTER / GA-SETTINGS 对应
 
 - GA-FIRST、GA-ACCOUNT、GA-REGISTER 是默认必接模块。使用上列生理期真实源码及账号依赖，按目标 App 适配真实统一 Firebase 项目、账号适配器和隐私文案；不得只复制安装/分享部分。检查 canOpenAccount/openAccount 等实际接口及首次页账号渲染条件，移除历史禁用状态，确保语言确认后登录、注册、忘记密码可操作，且保留跳过。无需逐 App 再征求接入同意。技术阻塞明确报告，不伪造功能。
 - 指引表头示意与真实首页必须同步完整结构及样式依赖；检查 #goldy-language-header-sample、#goldy-guide-header-sample 等实际节点及其 .goldy-header-row 包装层是否破坏网格。必要时对示意中的包装层使用 display:contents，使头像、名称、操作及语言各自占位；不得全局修改真实首页结构。登录/注册示意同样核验。按规则本检查中英文与四种手机宽度，不能仅验证首页。
+
+
+### 指引示意表头接入修正（2026-12-15）
+GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意表头。网格内部 `.goldy-header-row` 须使用 `display:contents`，品牌、Logo、图标分别占列；长名称按实际列宽适配。通用 CSS 必须在应用指引 CSS 后加载，保留大语言按钮及既有账号真实能力。命理截图暴露旧通用代码只覆盖首页的缺口；其他应用逐一适配验证。
