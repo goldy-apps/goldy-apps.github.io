@@ -8,6 +8,13 @@
 - [通用 JS](common-code/header-time-navigation/goldy-header-time-navigation.js)：原时间 JS 全文 + 品牌名称和长名适配（不重建真实按钮、不修改存储、账号或业务）。
 - [通用规则](GOLDY-APPS-COMMON-RULES.md)。
 
+### GA-PAGE-BG｜通用主题与1号浅度
+
+- [规则本第3节](GOLDY-APPS-COMMON-RULES.md) 与同一通用 CSS 的 GA-PAGE-BG 段一一对应。默认跟随应用真实当前主题；通过 `--goldy-theme-base` 映射实际主题实色（默认 `--ga-deep`、其次 `--gh-selected`），保持其他主题变量及组件配色不变。
+- `--goldy-page-bg` 为主体独立变量。代码实现候选：白96% + 当前主题色4%，金色参考 `#FFFDF8`（真实当前金色主题标记 `data-goldy-active-theme="gold"`）；非金色不锁定色号。现有主题切换函数须同步更新主色与该标记；不能把应用默认色标记当成当前选择。旧浏览器混色不支持时以白色兜底。
+- 通用 CSS 接入后，普通 body 自动应用1号底色；真正覆盖页面底层的包装容器单独标 `data-goldy-page-surface`，已确认特殊场景可在 body 标 `data-goldy-page-bg="preserve"`。不要把标记加到 header、导航、统计卡片、弹窗或按钮上。不要全局覆盖 `--ga-soft`、`--gh-soft` 等组件变量。
+- 本次新增代码只归档，尚未进行各应用集成、实际主题切换及真机视觉验收。验收须检查金、粉、绿、蓝、紫及实际其他可选主题，所有页面主体、表头/卡片/导航保留原色。 
+
 ### 接入
 1. 先读目标应用最新 main 和规则。保留实际 header、时间组件、导航以及其事件；body 增加 `data-goldy-common-shell`，并设置 `data-title-zh`、`data-title-en` 为应用实际品牌。已有 `#goldy-onboarding.goldy-header-controls` 及子结构沿用；无相同结构的应用需在保留原功能前提下映射类名。语言按钮按原顺序、使用 aria-pressed 真实状态；先确认语言事件能更新该状态。
 2. 在原 CSS 后引入通用 CSS；清除目标应用对三模块的冲突旧覆盖，而不是并存两套布局。保留应用主题变量 --ga-* / --gh-*，保留英语透明背景。导航实际容器加 `data-goldy-main-nav`；原栏目、图标及路由不动，非 SVG 图标与标签分别可标 `data-goldy-nav-icon` / `data-goldy-nav-label`。保留应用实际导航宽度及内容安全区。
