@@ -132,3 +132,10 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 
 ## GA-HOME-CARDS｜小天使首页实际共享卡片
 - 唯一运行入口 `/english/shared/home/current/goldy-home-cards.js`（英语 main 稳定跟随路径），[实际源码](https://github.com/goldy-apps/english/blob/main/shared/home/current/goldy-home-cards.js)。英语 `goldy-home-orbit.js` 直接使用同一 GoldyHomeCards.create/set，其他应用通过 GoldyHomeCards.renderGrid(grid, rows, en) 接入，宿主标记 `.goldy-home-card-host`，提供 inline-size 容器及本应用主题变量 --goldy-edge/deep/light；rows 只提供 id、label、可信 SVG 图标和 open 回调。不写本地卡片外观。英语固定源码提交 d9f285ce6fcca58c21b7f344b9a79f20092a1ad8（历史恢复），记忆本接入 fa4073e17b51125efeff5ad24a5b8fd704e9a598。正式更新修改共享入口，不逐应用复制。跨应用、真机及部署尚待验证。
+
+
+## GA-HEADER / GA-NAV / GA-INSTALL｜20261215-2231 共享实现候选
+- 源基准英语 `e39e102179709536811a0c3dc88ddf423423ef4c`；候选提交 [682ffc3567212cebb27e09a9b557a27543d9aedc](https://github.com/goldy-apps/english/commit/682ffc3567212cebb27e09a9b557a27543d9aedc)。固定源码目录 `shared/chrome/20261215-2231/`（nav CSS blob `0e9b64b4ecbc613f3d54d6659a06c4da5f77f898`，header CSS blob `71fd4ba256279ba4cc52881beee7568792fc09d5`，header JS blob `13bc1bcca5f6de05eb2b648ba7a54b8cab94b7ee`）。
+- 运行入口仍为英语 `shared/chrome/current/goldy-loader.js` 及 manifest（候选 blob `66a6b49dcf79577e736227a21b34a6785f2e40e3`）；CSS 定义 `--goldy-nav-height:50px`、`--goldy-shell-surface`（同主题70%不透明），导航位置按共享规则、专属邻接工具栏消费相同表面变量及实测 `--goldy-nav-space`。原45px固定源码留档，不再作为最新运行高度。表头仅背景下边缘12px试作羽化，无文字遮罩；12px不是用户锁定值。
+- GA-INSTALL 共享参数：`data-install-name-zh/en` 和 `data-manifest-zh/en` 四项齐备才启用名称联动；既有未迁移应用不猜测名称或 manifest。云盘采用「金耀魔法云盘」/「Goldy Drive」，两 manifest 的原 id、scope、start_url、图标不变。GA-ANGEL-SPEECH 暂无本次运行改动，云盘不适用。
+- 云盘候选 [27f781f7c63b4b2ef60536cdc06d75db85cf1dc5](https://github.com/goldy-apps/drive/commit/27f781f7c63b4b2ef60536cdc06d75db85cf1dc5)：继续使用单一加载器、真实账号及主题，不新增 GA-TIME UI；清除本地导航45px覆盖与安全区伪元素填色，移除/回收站行背景使用共享表面，实际高度与业务不变。候选已复核关键源码 blob、规则和 manifest；未执行浏览器/iPhone 真机、账号、离线升级验收，不声称已通过。正式 main 和 Pages 状态以实际发布结果为准。
