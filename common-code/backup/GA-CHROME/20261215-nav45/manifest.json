@@ -1,0 +1,94 @@
+{
+  "version": "20261215-nav45",
+  "approvedSource": "goldy-apps/english@be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+  "sharedRuntime": "goldy-apps/english@cc55e260dd0e08e68861b09e56cbda2475316df3",
+  "files": [
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "v6418-ui.css",
+      "blob": "a95f39d215c9e2a4dce9e1dee4134361f54ace7f",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/v6418-ui.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "goldy-english-header-surface.css",
+      "blob": "f07d9c9d2fe4942fb5a9d859e049590d4d7dbb51",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/goldy-english-header-surface.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/navigation/20261215-1410/goldy-nav.css",
+      "blob": "da03507b05da5c8e8a89e9151c5f793c6eb49b5f",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/shared/navigation/20261215-1410/goldy-nav.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1443/goldy-header.js",
+      "blob": "6028b56c0eae97187b944207301167c3e70f85e8",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/shared/onboarding/20261215-1443/goldy-header.js"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "index.html",
+      "blob": "5afe12e82355fe3e36da732394233be02940dc45",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/index.html"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "legacy-home.html",
+      "blob": "751eefeddb9763f2bf622aa171d041c5e6d189df",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/legacy-home.html"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "v6418-ui.js",
+      "blob": "6daf07a465c8e44784dabee5f34180680d841e84",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/source/v6418-ui.js"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "cc55e260dd0e08e68861b09e56cbda2475316df3",
+      "path": "shared/chrome/20261215-nav45/goldy-header.css",
+      "blob": "5761c320e0ad82cdd758c1a8bb3cbc8540ccd1b6",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/runtime/shared/chrome/20261215-nav45/goldy-header.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "cc55e260dd0e08e68861b09e56cbda2475316df3",
+      "path": "shared/chrome/20261215-nav45/goldy-nav.css",
+      "blob": "a95022280bc821323da8b664e7c5cc728496ab13",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/runtime/shared/chrome/20261215-nav45/goldy-nav.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "cc55e260dd0e08e68861b09e56cbda2475316df3",
+      "path": "shared/chrome/20261215-nav45/goldy-nav-space.js",
+      "blob": "672cbb8824060c56fbbf41687dcf98665cb245c6",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/runtime/shared/chrome/20261215-nav45/goldy-nav-space.js"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "cc55e260dd0e08e68861b09e56cbda2475316df3",
+      "path": "shared/chrome/20261215-nav45/manifest.json",
+      "blob": "24b8e7bbc27d34b189d723845b30ebe72f33d761",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/runtime/shared/chrome/20261215-nav45/manifest.json"
+    }
+  ],
+  "dependencies": {
+    "commonHeaderGeometry": {
+      "repo": "goldy-apps/goldy-apps.github.io",
+      "commit": "818d41a11cbb413a623ee0af8c7def8450f0907b",
+      "path": "common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+    },
+    "onboarding": "/english/shared/onboarding/20261215-1332/manifest.json",
+    "additional": "Original pinned onboarding dependencies remain unchanged; archived separately in this release's dependencies folder in the next registry commit."
+  },
+  "status": "user approved visual design; source and runtime backup; cross-app physical tests pending"
+}
