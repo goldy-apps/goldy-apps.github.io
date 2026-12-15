@@ -85,7 +85,13 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 - 可切换大场景首页采用实际选择的场景为唯一连续背景层，透明表头、场景内容及透明版本号同步叠加其上，其他业务页保留主题背景，底部导航与指引白色窗口原样。场景资源、状态与切换回调由应用传入，禁止重复铺图。
 - 本次接入命理，其他应用不自动覆盖；真机视觉验收待完成。
 
-### GA-ACCOUNT 运行入口（20261215-1239，接入候选）
+### GA-ACCOUNT 运行入口（20261215-1239，接入候选；首屏缺陷未修复）
 - 原始功能母版不重写：生理期 `dc230dd6e1ca0817e10b94828fa77fb0920cf2b5`，`goldy-period-account.js`，blob `0490470d5246c8783b074820acbab4720e9d1d9b`。既有 Firebase 身份服务不改、不新建账号项目、不另复制配置。
-- 中央入口 [依赖清单](common-code/releases/20261215-1239/manifest.json)、[共享适配器](common-code/releases/20261215-1239/goldy-account.js)、[账号样式](common-code/releases/20261215-1239/goldy-account.css)。先加载实际已有的同域 `/period/goldy-period-account.js`，再加载固定中央适配器，最后加载应用指引；应用只调用 `GoldyAccount.mount(context)`、`clear()`、`state()`、`available`，传入自身品牌、语言、真实业务数据说明及既有指引的 field/node/link/go/finish 回调。未选择语言时禁用真实表单控件。使用中央使用条款与隐私政策。
+- 中央入口 [依赖清单](common-code/releases/20261215-1239/manifest.json)、[共享适配器](common-code/releases/20261215-1239/goldy-account.js)、[账号样式](common-code/releases/20261215-1239/goldy-account.css)。先加载实际已有的同域 `/period/goldy-period-account.js`，再加载固定中央适配器，最后加载应用指引；应用只调用 `GoldyAccount.mount(context)`、`clear()`、`state()`、`available`，传入自身品牌、语言、真实业务数据说明及既有指引的 field/node/link/go/finish 回调。未选择语言时禁用真实表单控件，但表单必须从首次渲染即完整可见，不得等待语言选择或 SDK 就绪。使用中央使用条款与隐私政策。
 - 现有同域身份组件运行 URL 尚非不可变版本（源码母版已固定 SHA）；中央适配器固定路径发布，后续应将身份组件以正式参数化版本归档，不能把候选写成正式验收。须验证真实登录、注册、邮件、重置、语言锁定和各端样式。其他应用不自动覆盖。
+
+### GA-FIRST / GA-ACCOUNT 首屏纠正与专项引用（2026-12-15）
+- 已核对 Memory 20261215-1306 `index.html`（blob `96cf27b6fbcfa4cbee775b79a64d923749265998`）内联账号代码及生理期固定源码：`mount(c){if(c.lang)ensureAuth();...}` 延迟启动认证，`if(!ready){...;return}` 隐藏表单；1239 适配器没有消除此缺陷。不能将其当作已合格的首屏组件。
+- 语言锁定提示的正确专项参考：[Marketing marketing-language-hint.js 20261213-2118](https://github.com/goldy-apps/marketing/blob/884d711b102c6fa7d00dc0d6b7cf72ec9a752ef0/marketing-language-hint.js)，blob `90e0af18440f8e4cdb64cccc83f326cee1cadf94`；父层捕获禁用控件点击，成功选择语言才消失。保留实际 DOM 适配及主题变量。
+- 独立初始化专项参考：[Marketing goldy-marketing-account.js 20261214-2147](https://github.com/goldy-apps/marketing/blob/884d711b102c6fa7d00dc0d6b7cf72ec9a752ef0/goldy-marketing-account.js)，blob `ce5c16084b2d97b00f19ebf45dc7c147de481c7b`；模块加载立即启动身份服务，不等待语言。该文件仍有 `if(!ready){...;return}`，不可直接整份引用为最终母版。不得复制营销专属 Firebase App 标识。
+- 中央下一固定运行版本必须同时实现：先渲染真实完整表单、语言原生锁定与父层提示、认证并行初始化及独立安全锁、连接/错误状态不替换表单、语言选择后立即解除语言锁。保持生理期已定稿视觉和注册流程，接入原统一账号服务。旧 1239 入口仅为候选，首屏缺陷未修复，禁止称完整验收。实际修复、源码归档、固定版本及真机/真实服务测试仍待完成；本条为引用纠正，不是运行发布。
