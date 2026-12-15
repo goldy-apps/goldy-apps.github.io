@@ -76,3 +76,8 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 - [GA-VERSION 透明底 CSS](common-code/releases/20261215-1232/goldy-version.css) 以固定发布路径直接引用，保留现有真实版本渲染、字号与底部导航安全区；不加独立背景、分隔装饰线或阴影。
 - 可切换大场景首页采用实际选择的场景为唯一连续背景层，透明表头、场景内容及透明版本号同步叠加其上，其他业务页保留主题背景，底部导航与指引白色窗口原样。场景资源、状态与切换回调由应用传入，禁止重复铺图。
 - 本次接入命理，其他应用不自动覆盖；真机视觉验收待完成。
+
+### GA-ACCOUNT 运行入口（20261215-1239，接入候选）
+- 原始功能母版不重写：生理期 `dc230dd6e1ca0817e10b94828fa77fb0920cf2b5`，`goldy-period-account.js`，blob `0490470d5246c8783b074820acbab4720e9d1d9b`。既有 Firebase 身份服务不改、不新建账号项目、不另复制配置。
+- 中央入口 [依赖清单](common-code/releases/20261215-1239/manifest.json)、[共享适配器](common-code/releases/20261215-1239/goldy-account.js)、[账号样式](common-code/releases/20261215-1239/goldy-account.css)。先加载实际已有的同域 `/period/goldy-period-account.js`，再加载固定中央适配器，最后加载应用指引；应用只调用 `GoldyAccount.mount(context)`、`clear()`、`state()`、`available`，传入自身品牌、语言、真实业务数据说明及既有指引的 field/node/link/go/finish 回调。未选择语言时禁用真实表单控件。使用中央使用条款与隐私政策。
+- 现有同域身份组件运行 URL 尚非不可变版本（源码母版已固定 SHA）；中央适配器固定路径发布，后续应将身份组件以正式参数化版本归档，不能把候选写成正式验收。须验证真实登录、注册、邮件、重置、语言锁定和各端样式。其他应用不自动覆盖。

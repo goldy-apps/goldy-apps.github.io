@@ -1,0 +1,20 @@
+{
+  "module": "GA-ACCOUNT",
+  "version": "20261215-1239",
+  "status": "integration-candidate",
+  "source": {
+    "repository": "goldy-apps/period",
+    "commit": "dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+    "blob": "0490470d5246c8783b074820acbab4720e9d1d9b",
+    "path": "goldy-period-account.js"
+  },
+  "scripts": [
+    "/period/goldy-period-account.js",
+    "/common-code/releases/20261215-1239/goldy-account.js"
+  ],
+  "styles": [
+    "/common-code/releases/20261215-1239/goldy-account.css"
+  ],
+  "interface": "GoldyAccount.mount(context), clear(), state(), available",
+  "sourceRuntimePinned": false
+}
