@@ -106,3 +106,7 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 - [英语引用模板归属库](https://github.com/goldy-apps/english/blob/532b11fb93c7a6fc2b941171201dc68d0e485fa7/shared/TEMPLATE-REGISTRY.md)；[候选运行 manifest](https://goldy-apps.github.io/english/shared/onboarding/20261215-1324/manifest.json)。所有者提交 532b11fb93c7a6fc2b941171201dc68d0e485fa7。
 - 命理实际运行源 goldy-apps/destiny@5b040913be13d51ce6818fd6efec57b1c1874430：goldy-header.js、goldy-header.css、goldy-first-guide.css、goldy-share-menu.css。迁入英语一次，JS 改专属参数为应用传参、CSS 去无关营销业务选择器及适配归属；账号、注册、提示沿用中央 1311 原文件。manifest 逐文件记录原始提交及 blob，并列完整运行路径与加载顺序。
 - 此记录替代此前“找不到 GA-FIRST / GA-INSTALL 运行入口”的库存状态；新归属为 candidate，未完成浏览器、真机与真实账号验收。旧中央路径仍服务已上线旧引用。完整业务设置的应用回调仍须各应用接入。英语现行旧 Firebase 学习同步项目与新 Goldy Account 项目不同，不能无验证切换。未修改英语正式首页入口。
+
+### 第一引用库 20261215-1332（英语已接入候选）
+- [运行 manifest](https://goldy-apps.github.io/english/shared/onboarding/20261215-1332/manifest.json)，英语提交 13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7。本轮只更新共享账号、表头/新人指引运行 JS、公开 Firebase 配置；其余 1324 已归属样式和语言提示原路径直接引用，不重复复制。按 manifest 混合固定版本引用，勿自行猜测目录。
+- 已按用户授权切换英语测试账号与学习同步到统一项目，使用共享实例并隔离旧测试命名空间。JavaScript 语法及静态引用检查通过；真实服务及手机未验。中央旧版本保留作历史和既有引用，不覆盖。

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-1324",
+  "revision": "20261215-1332",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -9,7 +9,8 @@
     "Some source components have not yet been extracted to fixed central runtime paths; source indexes are not complete runnable dependencies.",
     "GA-ACCOUNT/GA-REGISTER fixed central runtime 20261215-1311 is a candidate pending real-service and device checks.",
     "A limited scope may be explicitly authorized but cannot be labeled full synchronization.",
-    "English-first template owner registry established; onboarding candidate source migrated from running Destiny UI, plus 1311 account/hint components. New entry is not yet production verified; existing references remain until authorized migration."
+    "English-first template owner registry established; onboarding candidate source migrated from running Destiny UI, plus 1311 account/hint components. New entry is not yet production verified; existing references remain until authorized migration.",
+    "English user authorized test reset, no migration. English homepage source is now integrated with shared onboarding 1332 and unified Firebase instance; real auth/Firestore and device deployment remain unverified."
   ],
   "modules": [
     {
@@ -104,9 +105,9 @@
       ],
       "runtime": [
         "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
-        "/english/shared/onboarding/20261215-1324/goldy-header.js"
+        "/english/shared/onboarding/20261215-1332/goldy-header.js"
       ],
-      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
       "checks": [
         "真实复制反馈",
@@ -119,7 +120,7 @@
       ],
       "previousSource": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
     },
     {
       "id": "GA-INSTALL",
@@ -129,10 +130,10 @@
       ],
       "runtime": [
         "/english/shared/onboarding/20261215-1324/goldy-header.css",
-        "/english/shared/onboarding/20261215-1324/goldy-header.js",
+        "/english/shared/onboarding/20261215-1332/goldy-header.js",
         "/english/shared/onboarding/20261215-1324/goldy-first-guide.css"
       ],
-      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
       "checks": [
         "iOS六步、Android真实能力",
@@ -143,17 +144,18 @@
       "previousRuntime": [],
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
     },
     {
       "id": "GA-ACCOUNT",
       "name": "统一账号及真实登录",
       "depends": [],
       "runtime": [
-        "/english/shared/onboarding/20261215-1324/goldy-account.js",
-        "/english/shared/onboarding/20261215-1324/goldy-account.css"
+        "/english/shared/onboarding/20261215-1332/goldy-account.js",
+        "/english/shared/onboarding/20261215-1324/goldy-account.css",
+        "/english/shared/onboarding/20261215-1332/firebase-config.js"
       ],
-      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
       "checks": [
         "真实登录、退出、失败反馈",
@@ -171,7 +173,7 @@
       ],
       "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
     },
     {
       "id": "GA-REGISTER",
@@ -180,10 +182,11 @@
         "GA-ACCOUNT"
       ],
       "runtime": [
-        "/english/shared/onboarding/20261215-1324/goldy-account.js",
-        "/english/shared/onboarding/20261215-1324/goldy-account.css"
+        "/english/shared/onboarding/20261215-1332/goldy-account.js",
+        "/english/shared/onboarding/20261215-1324/goldy-account.css",
+        "/english/shared/onboarding/20261215-1332/firebase-config.js"
       ],
-      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
       "checks": [
         "邮箱及密码真实校验",
@@ -201,7 +204,7 @@
       ],
       "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
     },
     {
       "id": "GA-FIRST",
@@ -214,12 +217,12 @@
         "GA-REGISTER"
       ],
       "runtime": [
-        "/english/shared/onboarding/20261215-1324/goldy-header.js",
+        "/english/shared/onboarding/20261215-1332/goldy-header.js",
         "/english/shared/onboarding/20261215-1324/goldy-header.css",
         "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
         "/english/shared/onboarding/20261215-1324/goldy-language-hint.js"
       ],
-      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
       "checks": [
         "完整首次页",
@@ -236,7 +239,7 @@
       ],
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
     },
     {
       "id": "GA-SETTINGS",
