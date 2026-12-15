@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-nav45",
+  "revision": "20261215-live-reference-policy",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -13,7 +13,8 @@
     "English user authorized test reset, no migration. English homepage source is now integrated with shared onboarding 1332 and unified Firebase instance; real auth/Firestore and device deployment remain unverified.",
     "GA-NAV geometry now follows actual Marketing 0925; English owner fixed path, candidate until device verification.",
     "1410 supersedes Marketing geometry with current Drive runtime as requested; English source updated, physical device checks pending.",
-    "English nav45 user-approved top/bottom design supersedes prior transparent header/Drive geometry. GA-HEADER and GA-NAV support approved current follow mode; immutable source and release retained; cross-app runtime/device checks pending."
+    "English nav45 user-approved top/bottom design supersedes prior transparent header/Drive geometry. GA-HEADER and GA-NAV support approved current follow mode; immutable source and release retained; cross-app runtime/device checks pending.",
+    "User final policy applies live shared references to all modules, not only chrome. This registry update changes policy/metadata, not remaining legacy runtime paths or app deployments."
   ],
   "modules": [
     {
@@ -45,7 +46,10 @@
       "manifest": "/english/shared/chrome/current/manifest.json",
       "fixedManifest": "/english/shared/chrome/20261215-nav45/manifest.json",
       "updateMode": "follow-approved-current",
-      "backup": "common-code/backup/GA-CHROME/20261215-nav45/manifest.json"
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/manifest.json",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "shared-entry-present; consumer migration and device/deployment validation pending"
     },
     {
       "id": "GA-PAGE-BG",
@@ -63,7 +67,11 @@
         "页面背景1号浅度或已确认场景",
         "组件配色与业务保持"
       ],
-      "exception": "none"
+      "exception": "none",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists",
+      "legacyBackupRuntime": true
     },
     {
       "id": "GA-VERSION",
@@ -79,7 +87,10 @@
         "实际可滚动内容末尾、透明底",
         "不压缩场景及导航安全区"
       ],
-      "exception": "none"
+      "exception": "none",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-TIME",
@@ -95,7 +106,11 @@
         "真实时间、滚轮、箭头、现在",
         "原业务范围联动"
       ],
-      "exception": "no-existing-time"
+      "exception": "no-existing-time",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists",
+      "legacyBackupRuntime": true
     },
     {
       "id": "GA-NAV",
@@ -127,7 +142,10 @@
       "fixedManifest": "/english/shared/chrome/20261215-nav45/manifest.json",
       "updateMode": "follow-approved-current",
       "backup": "common-code/backup/GA-CHROME/20261215-nav45/manifest.json",
-      "runtimeNote": "English already uses its actual ResizeObserver in v6418-ui.js; do not load duplicate helper. For other apps use shared helper unless an equivalent measured adapter is documented."
+      "runtimeNote": "English already uses its actual ResizeObserver in v6418-ui.js; do not load duplicate helper. For other apps use shared helper unless an equivalent measured adapter is documented.",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "shared-entry-present; consumer migration and device/deployment validation pending"
     },
     {
       "id": "GA-SHARE",
@@ -153,7 +171,10 @@
       "previousSource": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
       "owner": "goldy-apps/english",
       "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
-      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged.",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-INSTALL",
@@ -178,7 +199,10 @@
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
       "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
-      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged.",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-ACCOUNT",
@@ -207,7 +231,10 @@
       ],
       "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-REGISTER",
@@ -238,7 +265,10 @@
       ],
       "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-FIRST",
@@ -274,7 +304,10 @@
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
       "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
-      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged.",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "migration-required; current runtime references retained as historical/legacy until verified shared entry exists"
     },
     {
       "id": "GA-SETTINGS",
@@ -291,9 +324,22 @@
         "主题联动",
         "保留业务设置"
       ],
-      "exception": "none"
+      "exception": "none",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "missing-shared-runtime"
     }
   ],
   "primaryTemplateOwner": "goldy-apps/english",
-  "ownerRegistry": "https://github.com/goldy-apps/english/blob/main/shared/TEMPLATE-REGISTRY.md"
+  "ownerRegistry": "https://github.com/goldy-apps/english/blob/main/shared/TEMPLATE-REGISTRY.md",
+  "referencePolicy": {
+    "id": "GA-COMMON-LIVE",
+    "scope": "all current and future applicable common modules",
+    "defaultMode": "follow-approved-current",
+    "sourceOfTruth": "one registered official master per module",
+    "backupPurpose": "recovery, rollback and provenance only; never normal new runtime source",
+    "release": "archive immutable source and dependencies, then update shared stable runtime entry; consumers reload after deployment/cache refresh",
+    "exceptions": "explicit user-approved exceptions only",
+    "legacyMigration": "existing pinned or backup references require migration; no false automatic sync claims"
+  }
 }
