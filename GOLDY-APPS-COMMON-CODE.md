@@ -100,3 +100,9 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 - 新固定版本 [manifest](common-code/releases/20261215-1311/manifest.json)、[账号运行组件](common-code/releases/20261215-1311/goldy-account.js)、[账号样式](common-code/releases/20261215-1311/goldy-account.css)、[语言锁定提示](common-code/releases/20261215-1311/goldy-language-hint.js)。运行组件由生理期真实母版定点修复，保留已有 Firebase 项目及真实注册/登录/验证/重置，提前初始化；未选语言时完整表单可见且禁用；语言已选但服务未就绪时独立安全锁，失败保留表单并显示真实反馈。传入实际语言和应用数据说明，账号未授权业务数据不上传。中央 JS 不依赖可变 `/period/` 路径。
 - 固定源码备份 [清单](common-code/backup/GA-ACCOUNT/20261215-1311/manifest.json)，运行 JS blob `688a0d2e5142905c6cd3ac7a7a4153da9b3c9014`、CSS blob `d39e9ec0aa120b87626e325b6e85c17a73ef7f4f`、提示 JS blob `c660c569effb321788629049e32df1ab566eff1a`。先加载账号 CSS 与账号 JS（defer），再加载应用指引 JS，最后加载提示 JS（defer）；通过 `GoldyAccount.mount(context)`、`clear()`、`state()`、`available`；删除旧内联账号实现及旧提示引用。提示适配既有首次引导 DOM，不另做弹窗。
 - 源码语法及模拟 DOM/延迟认证测试通过：首屏两输入框、未选语言锁定、连接中表单保留并安全锁定、就绪后解锁。模拟测试不代表真实账号或 iOS 真机验收。Memory 20261215-1311 已提交接入（`9d61876d392322112002411bf473322d764e724f`），其他应用未自动覆盖；GA-FIRST 整体中央运行入口仍未齐全，不能称全部通用模块已验收。
+
+## 第一引用库 / 新人指引归属迁移（20261215-1324）
+
+- [英语引用模板归属库](https://github.com/goldy-apps/english/blob/532b11fb93c7a6fc2b941171201dc68d0e485fa7/shared/TEMPLATE-REGISTRY.md)；[候选运行 manifest](https://goldy-apps.github.io/english/shared/onboarding/20261215-1324/manifest.json)。所有者提交 532b11fb93c7a6fc2b941171201dc68d0e485fa7。
+- 命理实际运行源 goldy-apps/destiny@5b040913be13d51ce6818fd6efec57b1c1874430：goldy-header.js、goldy-header.css、goldy-first-guide.css、goldy-share-menu.css。迁入英语一次，JS 改专属参数为应用传参、CSS 去无关营销业务选择器及适配归属；账号、注册、提示沿用中央 1311 原文件。manifest 逐文件记录原始提交及 blob，并列完整运行路径与加载顺序。
+- 此记录替代此前“找不到 GA-FIRST / GA-INSTALL 运行入口”的库存状态；新归属为 candidate，未完成浏览器、真机与真实账号验收。旧中央路径仍服务已上线旧引用。完整业务设置的应用回调仍须各应用接入。英语现行旧 Firebase 学习同步项目与新 Goldy Account 项目不同，不能无验证切换。未修改英语正式首页入口。

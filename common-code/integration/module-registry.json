@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-1245",
+  "revision": "20261215-1324",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -8,7 +8,8 @@
     "Initial inventory of the actual sources currently present. Candidate and missing-central-runtime are not production-ready statuses.",
     "Some source components have not yet been extracted to fixed central runtime paths; source indexes are not complete runnable dependencies.",
     "GA-ACCOUNT/GA-REGISTER fixed central runtime 20261215-1311 is a candidate pending real-service and device checks.",
-    "A limited scope may be explicitly authorized but cannot be labeled full synchronization."
+    "A limited scope may be explicitly authorized but cannot be labeled full synchronization.",
+    "English-first template owner registry established; onboarding candidate source migrated from running Destiny UI, plus 1311 account/hint components. New entry is not yet production verified; existing references remain until authorized migration."
   ],
   "modules": [
     {
@@ -102,16 +103,23 @@
         "GA-HEADER"
       ],
       "runtime": [
-        "/common-code/onboarding/goldy-share-menu.css"
+        "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
+        "/english/shared/onboarding/20261215-1324/goldy-header.js"
       ],
-      "source": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
+      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
       "status": "candidate",
       "checks": [
         "真实复制反馈",
         "主动安装入口",
         "桌面模式保留两项"
       ],
-      "exception": "none"
+      "exception": "none",
+      "previousRuntime": [
+        "/common-code/onboarding/goldy-share-menu.css"
+      ],
+      "previousSource": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
     },
     {
       "id": "GA-INSTALL",
@@ -119,25 +127,33 @@
       "depends": [
         "GA-SHARE"
       ],
-      "runtime": [],
-      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
-      "status": "missing-central-runtime",
+      "runtime": [
+        "/english/shared/onboarding/20261215-1324/goldy-header.css",
+        "/english/shared/onboarding/20261215-1324/goldy-header.js",
+        "/english/shared/onboarding/20261215-1324/goldy-first-guide.css"
+      ],
+      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "status": "candidate",
       "checks": [
         "iOS六步、Android真实能力",
         "安装图标与真实名称",
         "主动入口与独立模式"
       ],
-      "exception": "none"
+      "exception": "none",
+      "previousRuntime": [],
+      "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
     },
     {
       "id": "GA-ACCOUNT",
       "name": "统一账号及真实登录",
       "depends": [],
       "runtime": [
-        "/common-code/releases/20261215-1311/goldy-account.js",
-        "/common-code/releases/20261215-1311/goldy-account.css"
+        "/english/shared/onboarding/20261215-1324/goldy-account.js",
+        "/english/shared/onboarding/20261215-1324/goldy-account.css"
       ],
-      "source": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
+      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
       "status": "candidate",
       "checks": [
         "真实登录、退出、失败反馈",
@@ -148,7 +164,14 @@
         "语言锁与认证就绪锁独立；锁定点击提示，成功选择后消失",
         "连接中/失败保留完整表单及真实状态"
       ],
-      "exception": "explicit-user-deferral"
+      "exception": "explicit-user-deferral",
+      "previousRuntime": [
+        "/common-code/releases/20261215-1311/goldy-account.js",
+        "/common-code/releases/20261215-1311/goldy-account.css"
+      ],
+      "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
     },
     {
       "id": "GA-REGISTER",
@@ -157,10 +180,10 @@
         "GA-ACCOUNT"
       ],
       "runtime": [
-        "/common-code/releases/20261215-1311/goldy-account.js",
-        "/common-code/releases/20261215-1311/goldy-account.css"
+        "/english/shared/onboarding/20261215-1324/goldy-account.js",
+        "/english/shared/onboarding/20261215-1324/goldy-account.css"
       ],
-      "source": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
+      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
       "status": "candidate",
       "checks": [
         "邮箱及密码真实校验",
@@ -171,7 +194,14 @@
         "语言锁与认证就绪锁独立；锁定点击提示，成功选择后消失",
         "连接中/失败保留完整表单及真实状态"
       ],
-      "exception": "explicit-user-deferral"
+      "exception": "explicit-user-deferral",
+      "previousRuntime": [
+        "/common-code/releases/20261215-1311/goldy-account.js",
+        "/common-code/releases/20261215-1311/goldy-account.css"
+      ],
+      "previousSource": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
     },
     {
       "id": "GA-FIRST",
@@ -184,10 +214,13 @@
         "GA-REGISTER"
       ],
       "runtime": [
-        "/common-code/releases/20261215-1311/goldy-language-hint.js"
+        "/english/shared/onboarding/20261215-1324/goldy-header.js",
+        "/english/shared/onboarding/20261215-1324/goldy-header.css",
+        "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
+        "/english/shared/onboarding/20261215-1324/goldy-language-hint.js"
       ],
-      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
-      "status": "missing-central-runtime",
+      "source": "goldy-apps/english@532b11fb93c7a6fc2b941171201dc68d0e485fa7",
+      "status": "candidate",
       "checks": [
         "完整首次页",
         "语言未选锁定与提示",
@@ -197,7 +230,13 @@
         "语言锁与认证就绪锁独立；锁定点击提示，成功选择后消失",
         "连接中/失败保留完整表单及真实状态"
       ],
-      "exception": "none"
+      "exception": "none",
+      "previousRuntime": [
+        "/common-code/releases/20261215-1311/goldy-language-hint.js"
+      ],
+      "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/onboarding/20261215-1324/manifest.json"
     },
     {
       "id": "GA-SETTINGS",
@@ -216,5 +255,7 @@
       ],
       "exception": "none"
     }
-  ]
+  ],
+  "primaryTemplateOwner": "goldy-apps/english",
+  "ownerRegistry": "https://github.com/goldy-apps/english/blob/main/shared/TEMPLATE-REGISTRY.md"
 }
