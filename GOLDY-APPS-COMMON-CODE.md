@@ -4,6 +4,14 @@
 
 通用代码本兼具固定版本引用索引与源码备份目录入口；通用规则本登记每次确认内容并链接对应实际备份。运行代码只维护中央一份，目标应用直接引用，不逐仓库复制。每次用户明确将已确认组件归入通用时，登记：模块编号、确认日期、母版仓库及完整 Commit SHA、实际运行版本地址、依赖与加载顺序、允许的应用配置、实际源码备份路径 `common-code/backup/<模块>/<版本>/`、原始文件 Git blob 或内容校验、验收状态。备份保存真实代码及必要依赖素材，不以代码片段、链接或重写示例替代；旧版本永久保留供恢复。共享资源未固定版本、未参数化或未经实测，应明确标为候选或阻塞。现有历史代码本条目保留，之后以此规则为准；历史逐仓库复制接入方式由直接引用取代。通用规则本与本索引均维护于主站，专属业务代码及数据仍独立。
 
+## GA-COMMON｜完整引用执行机制（20261215-1245 用户确认，优先于旧的选择性接入说明）
+
+- 正式规则见通用规则本第1节 GA-COMMON。默认完整接入所有适用模块；每次先读取 [中央模块清单](common-code/integration/module-registry.json)，确认实际运行地址、依赖、固定版本、参数与验收状态。模块清单新增时必须与规则、代码和实际运行资源同步。
+- [同步检查脚本](common-code/integration/check-integration.mjs)：`node common-code/integration/check-integration.mjs <integration-record.json>`。记录包含 app、scope（full/limited）、baseCommit（完整目标应用 SHA）、registryRevision、modules、deploymentEvidence；每模块记录 id、status（integrated/blocked/not-applicable/out-of-scope）、references、referenceEvidence、conflictCheck、staticEvidence、runtimeEvidence、checks（每项 check/status/evidence），阻塞写 reason，例外写 exception/evidence，明确限定范围写 scopeEvidence。不适用只接受明确的无真实业务时间/导航或用户明确账号暂缓，不能把缺失代码算不适用。目标应用可按真实专项规则注明不适用。
+- 脚本缺模块、无依据例外、未完成依赖、缺引用、缺证据、中央候选/缺失运行资源、未确认部署时不允许标完整同步；退出码0仅表示接入记录符合完整同步门槛，1表示尚不符合，2表示输入错误。它不能替代实际浏览器、真机、真实服务、源码差异及安全核验；直接发布仍可依用户授权标候选/未验，不可把候选说成通过。
+- 当前清单真实反映已存在的中央源码及运行组件；GA-FIRST、GA-INSTALL、GA-SETTINGS 的完整中央可参数化运行入口尚未齐全，GA-ACCOUNT 的原生理期运行依赖尚未固定不可变版本。后续先集中补齐缺口再接入，保留原母版，禁止逐应用重复实现。
+- 本次仅调整中央管理规则、代码索引和执行检查工具，不改已上线应用业务或现有通用运行组件；旧源码及历史记录全部保留。检查函数已执行漏项、无依据例外与阻塞场景的测试，未运行浏览器或真实账号。
+
 ## 通用模板——表头、时间、导航栏（GA-HEADER / GA-TIME / GA-NAV）
 
 用户指定视觉母版：2026-12-15 08:42 营销 App 中文截图。来源固定提交： [marketing/31076263ee615f02befe15431ee10c737b29528f](https://github.com/goldy-apps/marketing/tree/31076263ee615f02befe15431ee10c737b29528f)。本次是可复用候选代码归档，非跨应用上线；英文同布局、加粗为本次新增，尚未真机验收。旧通用代码本历史档案保留。

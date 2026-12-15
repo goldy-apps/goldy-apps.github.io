@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "revision": "20261215-1245",
+  "scope": "all applicable approved modules; explicit scope exceptions only",
+  "rules": "GOLDY-APPS-COMMON-RULES.md",
+  "code": "GOLDY-APPS-COMMON-CODE.md",
+  "notes": [
+    "Initial inventory of the actual sources currently present. Candidate and missing-central-runtime are not production-ready statuses.",
+    "Some source components have not yet been extracted to fixed central runtime paths; source indexes are not complete runnable dependencies.",
+    "GA-ACCOUNT/GA-REGISTER use an existing provider at a mutable runtime URL; do not declare complete until pinned and verified.",
+    "A limited scope may be explicitly authorized but cannot be labeled full synchronization."
+  ],
+  "modules": [
+    {
+      "id": "GA-HEADER",
+      "name": "顶部表头及示意表头",
+      "depends": [],
+      "runtime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+        "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+      ],
+      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "status": "candidate",
+      "checks": [
+        "中英文同结构与完整名称",
+        "透明表头及场景连续背景",
+        "真实分享、账号、设置入口",
+        "320/375/390/430px"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-PAGE-BG",
+      "name": "主题与页面主体",
+      "depends": [
+        "GA-HEADER"
+      ],
+      "runtime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+      ],
+      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "status": "candidate",
+      "checks": [
+        "主题实时切换",
+        "页面背景1号浅度或已确认场景",
+        "组件配色与业务保持"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-VERSION",
+      "name": "透明版本号",
+      "depends": [],
+      "runtime": [
+        "/common-code/releases/20261215-1232/goldy-version.css"
+      ],
+      "source": "goldy-apps/goldy-apps.github.io@9b4a6a85740b3fa056ac20183fcdc23ed82bb4ab",
+      "status": "candidate",
+      "checks": [
+        "真实版本配置、单行、唯一",
+        "实际可滚动内容末尾、透明底",
+        "不压缩场景及导航安全区"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-TIME",
+      "name": "真实时间选择",
+      "depends": [],
+      "runtime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+        "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+      ],
+      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "status": "candidate",
+      "checks": [
+        "真实时间、滚轮、箭头、现在",
+        "原业务范围联动"
+      ],
+      "exception": "no-existing-time"
+    },
+    {
+      "id": "GA-NAV",
+      "name": "底部主导航",
+      "depends": [],
+      "runtime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+      ],
+      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "status": "candidate",
+      "checks": [
+        "原栏目与路由",
+        "真实选中态",
+        "导航安全区"
+      ],
+      "exception": "no-existing-navigation"
+    },
+    {
+      "id": "GA-SHARE",
+      "name": "分享菜单",
+      "depends": [
+        "GA-HEADER"
+      ],
+      "runtime": [
+        "/common-code/onboarding/goldy-share-menu.css"
+      ],
+      "source": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
+      "status": "candidate",
+      "checks": [
+        "真实复制反馈",
+        "主动安装入口",
+        "桌面模式保留两项"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-INSTALL",
+      "name": "安装指引",
+      "depends": [
+        "GA-SHARE"
+      ],
+      "runtime": [],
+      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "status": "missing-central-runtime",
+      "checks": [
+        "iOS六步、Android真实能力",
+        "安装图标与真实名称",
+        "主动入口与独立模式"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-ACCOUNT",
+      "name": "统一账号及真实登录",
+      "depends": [],
+      "runtime": [
+        "/period/goldy-period-account.js",
+        "/common-code/releases/20261215-1239/goldy-account.js",
+        "/common-code/releases/20261215-1239/goldy-account.css"
+      ],
+      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "status": "candidate",
+      "checks": [
+        "真实登录、退出、失败反馈",
+        "邮件验证状态",
+        "独立APP未登录触发",
+        "原业务数据声明"
+      ],
+      "exception": "explicit-user-deferral"
+    },
+    {
+      "id": "GA-REGISTER",
+      "name": "注册、验证、找回密码",
+      "depends": [
+        "GA-ACCOUNT"
+      ],
+      "runtime": [
+        "/period/goldy-period-account.js",
+        "/common-code/releases/20261215-1239/goldy-account.js",
+        "/common-code/releases/20261215-1239/goldy-account.css"
+      ],
+      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "status": "candidate",
+      "checks": [
+        "邮箱及密码真实校验",
+        "密码显示隐藏、条款同意",
+        "真实注册、验证及重发",
+        "真实邮件重置"
+      ],
+      "exception": "explicit-user-deferral"
+    },
+    {
+      "id": "GA-FIRST",
+      "name": "首次使用指引及语言锁定",
+      "depends": [
+        "GA-HEADER",
+        "GA-PAGE-BG",
+        "GA-INSTALL",
+        "GA-ACCOUNT",
+        "GA-REGISTER"
+      ],
+      "runtime": [],
+      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "status": "missing-central-runtime",
+      "checks": [
+        "完整首次页",
+        "语言未选锁定与提示",
+        "选择后主题及账号可操作",
+        "暂不登录及安装流程"
+      ],
+      "exception": "none"
+    },
+    {
+      "id": "GA-SETTINGS",
+      "name": "设置入口及主题",
+      "depends": [
+        "GA-HEADER",
+        "GA-PAGE-BG"
+      ],
+      "runtime": [],
+      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "status": "missing-central-runtime",
+      "checks": [
+        "真实设置回调",
+        "主题联动",
+        "保留业务设置"
+      ],
+      "exception": "none"
+    }
+  ]
+}
