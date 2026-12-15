@@ -7,7 +7,7 @@
   "notes": [
     "Initial inventory of the actual sources currently present. Candidate and missing-central-runtime are not production-ready statuses.",
     "Some source components have not yet been extracted to fixed central runtime paths; source indexes are not complete runnable dependencies.",
-    "GA-ACCOUNT/GA-REGISTER use an existing provider at a mutable runtime URL; do not declare complete until pinned and verified.",
+    "GA-ACCOUNT/GA-REGISTER fixed central runtime 20261215-1311 is a candidate pending real-service and device checks.",
     "A limited scope may be explicitly authorized but cannot be labeled full synchronization."
   ],
   "modules": [
@@ -134,11 +134,10 @@
       "name": "统一账号及真实登录",
       "depends": [],
       "runtime": [
-        "/period/goldy-period-account.js",
-        "/common-code/releases/20261215-1239/goldy-account.js",
-        "/common-code/releases/20261215-1239/goldy-account.css"
+        "/common-code/releases/20261215-1311/goldy-account.js",
+        "/common-code/releases/20261215-1311/goldy-account.css"
       ],
-      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "source": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "status": "candidate",
       "checks": [
         "真实登录、退出、失败反馈",
@@ -158,11 +157,10 @@
         "GA-ACCOUNT"
       ],
       "runtime": [
-        "/period/goldy-period-account.js",
-        "/common-code/releases/20261215-1239/goldy-account.js",
-        "/common-code/releases/20261215-1239/goldy-account.css"
+        "/common-code/releases/20261215-1311/goldy-account.js",
+        "/common-code/releases/20261215-1311/goldy-account.css"
       ],
-      "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+      "source": "goldy-apps/goldy-apps.github.io@7acb187cd6764eaf35b6292fe17ef1c2821b931a",
       "status": "candidate",
       "checks": [
         "邮箱及密码真实校验",
@@ -185,7 +183,9 @@
         "GA-ACCOUNT",
         "GA-REGISTER"
       ],
-      "runtime": [],
+      "runtime": [
+        "/common-code/releases/20261215-1311/goldy-language-hint.js"
+      ],
       "source": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "status": "missing-central-runtime",
       "checks": [
