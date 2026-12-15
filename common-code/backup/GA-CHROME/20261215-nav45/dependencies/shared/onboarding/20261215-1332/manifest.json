@@ -1,0 +1,98 @@
+{
+  "owner": "goldy-apps/english",
+  "version": "20261215-1332",
+  "status": "english-integrated-candidate",
+  "modules": [
+    "GA-FIRST",
+    "GA-INSTALL",
+    "GA-SHARE",
+    "GA-ACCOUNT",
+    "GA-REGISTER",
+    "GA-FIRST-LANGUAGE-HINT"
+  ],
+  "origin": {
+    "application": "destiny",
+    "commit": "5b040913be13d51ce6818fd6efec57b1c1874430",
+    "upstream": "period and marketing (as documented in central common codebook)",
+    "files": [
+      {
+        "repo": "goldy-apps/destiny",
+        "path": "goldy-header.js",
+        "commit": "5b040913be13d51ce6818fd6efec57b1c1874430",
+        "blob": "b45ea258cacf7f6a04bf9d270cbfbbb4b32cc3ed"
+      },
+      {
+        "repo": "goldy-apps/destiny",
+        "path": "goldy-header.css",
+        "commit": "5b040913be13d51ce6818fd6efec57b1c1874430",
+        "blob": "271e3d5151be5b89e736aeacf028d5fe37315a4a"
+      },
+      {
+        "repo": "goldy-apps/destiny",
+        "path": "goldy-first-guide.css",
+        "commit": "5b040913be13d51ce6818fd6efec57b1c1874430",
+        "blob": "b14ac81c4854205082855e58e38e845fb6ca4d57"
+      },
+      {
+        "repo": "goldy-apps/destiny",
+        "path": "goldy-share-menu.css",
+        "commit": "5b040913be13d51ce6818fd6efec57b1c1874430",
+        "blob": "4578e951f922944ac7456b55c158ef91237de29e"
+      },
+      {
+        "repo": "goldy-apps/goldy-apps.github.io",
+        "path": "common-code/releases/20261215-1311/goldy-account.js",
+        "commit": "a367e6e713878d3c951b2098641ac9ceb8581c49",
+        "blob": "688a0d2e5142905c6cd3ac7a7a4153da9b3c9014"
+      },
+      {
+        "repo": "goldy-apps/goldy-apps.github.io",
+        "path": "common-code/releases/20261215-1311/goldy-account.css",
+        "commit": "a367e6e713878d3c951b2098641ac9ceb8581c49",
+        "blob": "d39e9ec0aa120b87626e325b6e85c17a73ef7f4f"
+      },
+      {
+        "repo": "goldy-apps/goldy-apps.github.io",
+        "path": "common-code/releases/20261215-1311/goldy-language-hint.js",
+        "commit": "a367e6e713878d3c951b2098641ac9ceb8581c49",
+        "blob": "c660c569effb321788629049e32df1ab566eff1a"
+      }
+    ]
+  },
+  "styles": [
+    "/english/shared/onboarding/20261215-1324/goldy-header.css",
+    "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
+    "/english/shared/onboarding/20261215-1324/goldy-account.css",
+    "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
+    "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+  ],
+  "scripts": [
+    "/english/shared/onboarding/20261215-1332/goldy-account.js",
+    "/english/shared/onboarding/20261215-1332/goldy-header.js",
+    "/english/shared/onboarding/20261215-1324/goldy-language-hint.js",
+    "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+  ],
+  "loadOrder": "App adapter first, shared account then shared header then hint, deferred in this order; shared header layout CSS after guide CSS; do not load previous header/account/hint twice.",
+  "parameters": [
+    "data-app",
+    "data-brand",
+    "data-brand-zh / body[data-title-zh]",
+    "data-logo",
+    "data-install-logo",
+    "data-install-name",
+    "data-url",
+    "data-theme",
+    "data-default-theme",
+    "data-theme-key",
+    "data-guide-done-key",
+    "data-language-key",
+    "data-content-root",
+    "data-modal-targets",
+    "data-version",
+    "data-local-notice-zh",
+    "data-local-notice-en"
+  ],
+  "account": "Shared Goldy Account public web config and existing named Firebase app. English learning sync connects to same app; old test records are isolated, not migrated. No deletion of prior data.",
+  "verification": "Source checked; real Firebase email flow and Firestore access, device rendering and Pages deployment not verified.",
+  "config": "/english/shared/onboarding/20261215-1332/firebase-config.js"
+}

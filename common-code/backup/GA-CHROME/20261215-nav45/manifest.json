@@ -79,6 +79,62 @@
       "path": "shared/chrome/20261215-nav45/manifest.json",
       "blob": "24b8e7bbc27d34b189d723845b30ebe72f33d761",
       "backup": "common-code/backup/GA-CHROME/20261215-nav45/runtime/shared/chrome/20261215-nav45/manifest.json"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1324/goldy-header.css",
+      "blob": "271e3d5151be5b89e736aeacf028d5fe37315a4a",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1324/goldy-header.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1324/goldy-first-guide.css",
+      "blob": "6cd39171836b50a2e79f384b56dda3c7fc1be03f",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1324/goldy-first-guide.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1324/goldy-account.css",
+      "blob": "d39e9ec0aa120b87626e325b6e85c17a73ef7f4f",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1324/goldy-account.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1324/goldy-share-menu.css",
+      "blob": "4578e951f922944ac7456b55c158ef91237de29e",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1324/goldy-share-menu.css"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1324/goldy-language-hint.js",
+      "blob": "c660c569effb321788629049e32df1ab566eff1a",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1324/goldy-language-hint.js"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1332/goldy-account.js",
+      "blob": "f807b874b81dd01851985f661123a3b4cd77af80",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1332/goldy-account.js"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1332/manifest.json",
+      "blob": "db9ba8ee067b2a4b8f44c5871905035f922e7342",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/shared/onboarding/20261215-1332/manifest.json"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "goldy-english-home-compact.css",
+      "blob": "3a3aa1d306b1a5ac69d2f9f07073700015c3afb2",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/dependencies/goldy-english-home-compact.css"
     }
   ],
   "dependencies": {
@@ -88,7 +144,7 @@
       "path": "common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
     },
     "onboarding": "/english/shared/onboarding/20261215-1332/manifest.json",
-    "additional": "Original pinned onboarding dependencies remain unchanged; archived separately in this release's dependencies folder in the next registry commit."
+    "additional": "Pinned onboarding dependencies and original English compact CSS archived in dependencies/. Target app business adapter and app-specific assets must remain in target application."
   },
   "status": "user approved visual design; source and runtime backup; cross-app physical tests pending"
 }

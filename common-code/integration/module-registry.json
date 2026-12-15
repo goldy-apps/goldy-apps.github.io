@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-1410",
+  "revision": "20261215-nav45",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -12,7 +12,8 @@
     "English-first template owner registry established; onboarding candidate source migrated from running Destiny UI, plus 1311 account/hint components. New entry is not yet production verified; existing references remain until authorized migration.",
     "English user authorized test reset, no migration. English homepage source is now integrated with shared onboarding 1332 and unified Firebase instance; real auth/Firestore and device deployment remain unverified.",
     "GA-NAV geometry now follows actual Marketing 0925; English owner fixed path, candidate until device verification.",
-    "1410 supersedes Marketing geometry with current Drive runtime as requested; English source updated, physical device checks pending."
+    "1410 supersedes Marketing geometry with current Drive runtime as requested; English source updated, physical device checks pending.",
+    "English nav45 user-approved top/bottom design supersedes prior transparent header/Drive geometry. GA-HEADER and GA-NAV support approved current follow mode; immutable source and release retained; cross-app runtime/device checks pending."
   ],
   "modules": [
     {
@@ -20,18 +21,31 @@
       "name": "顶部表头及示意表头",
       "depends": [],
       "runtime": [
-        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
-        "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+        "/english/shared/onboarding/20261215-1324/goldy-header.css",
+        "/english/shared/chrome/current/goldy-header.css",
+        "/english/shared/chrome/current/goldy-header.js"
       ],
-      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "source": "goldy-apps/english@be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
       "status": "candidate",
       "checks": [
         "中英文同结构与完整名称",
-        "透明表头及场景连续背景",
+        "英语实际两行紧凑表头",
+        "上下框同主题30%透明且无模糊",
         "真实分享、账号、设置入口",
-        "320/375/390/430px"
+        "320/375/390/430px",
+        "无重复旧表头和入口"
       ],
-      "exception": "none"
+      "exception": "none",
+      "previousRuntime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+        "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+      ],
+      "previousSource": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/chrome/current/manifest.json",
+      "fixedManifest": "/english/shared/chrome/20261215-nav45/manifest.json",
+      "updateMode": "follow-approved-current",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/manifest.json"
     },
     {
       "id": "GA-PAGE-BG",
@@ -88,25 +102,32 @@
       "name": "底部主导航",
       "depends": [],
       "runtime": [
-        "/english/shared/navigation/20261215-1410/goldy-nav.css"
+        "/english/shared/chrome/current/goldy-nav.css",
+        "/english/shared/chrome/current/goldy-nav-space.js"
       ],
-      "source": "goldy-apps/english@e17169525c7ccdeb35592626c9fafdfd5384677a",
+      "source": "goldy-apps/english@be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
       "status": "candidate",
       "checks": [
         "原栏目与路由",
         "真实选中态",
-        "导航安全区",
-        "删除旧专属尺寸覆盖",
-        "云盘真实横向宽度 min(100%,780px)",
-        "云盘纵向实际自然高和安全区不重复"
+        "45px背景与5px底部留白",
+        "23px图标及12px字号",
+        "左右内收及780px横向上限",
+        "当前主题30%透明",
+        "无冲突旧尺寸",
+        "Safari与PWA系统手势区及真实滚动占位"
       ],
       "exception": "no-existing-navigation",
       "previousRuntime": [
-        "/english/shared/navigation/20261215-1401/goldy-nav.css"
+        "/english/shared/navigation/20261215-1410/goldy-nav.css"
       ],
-      "previousSource": "goldy-apps/english@f008e9d3849b907ed2aa84b69c9e0ebd4ebbb928",
+      "previousSource": "goldy-apps/english@e17169525c7ccdeb35592626c9fafdfd5384677a",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/navigation/20261215-1410/manifest.json"
+      "manifest": "/english/shared/chrome/current/manifest.json",
+      "fixedManifest": "/english/shared/chrome/20261215-nav45/manifest.json",
+      "updateMode": "follow-approved-current",
+      "backup": "common-code/backup/GA-CHROME/20261215-nav45/manifest.json",
+      "runtimeNote": "English already uses its actual ResizeObserver in v6418-ui.js; do not load duplicate helper. For other apps use shared helper unless an equivalent measured adapter is documented."
     },
     {
       "id": "GA-SHARE",
@@ -116,7 +137,7 @@
       ],
       "runtime": [
         "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
-        "/english/shared/onboarding/20261215-1332/goldy-header.js"
+        "/english/shared/chrome/current/goldy-header.js"
       ],
       "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
       "status": "candidate",
@@ -131,7 +152,8 @@
       ],
       "previousSource": "goldy-apps/marketing@817eafe04a16abf4e2e898f6a65186414dbb02f9",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
     },
     {
       "id": "GA-INSTALL",
@@ -141,7 +163,7 @@
       ],
       "runtime": [
         "/english/shared/onboarding/20261215-1324/goldy-header.css",
-        "/english/shared/onboarding/20261215-1332/goldy-header.js",
+        "/english/shared/chrome/current/goldy-header.js",
         "/english/shared/onboarding/20261215-1324/goldy-first-guide.css"
       ],
       "source": "goldy-apps/english@13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7",
@@ -155,7 +177,8 @@
       "previousRuntime": [],
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
     },
     {
       "id": "GA-ACCOUNT",
@@ -228,7 +251,7 @@
         "GA-REGISTER"
       ],
       "runtime": [
-        "/english/shared/onboarding/20261215-1332/goldy-header.js",
+        "/english/shared/chrome/current/goldy-header.js",
         "/english/shared/onboarding/20261215-1324/goldy-header.css",
         "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
         "/english/shared/onboarding/20261215-1324/goldy-language-hint.js"
@@ -250,7 +273,8 @@
       ],
       "previousSource": "goldy-apps/period@dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
       "owner": "goldy-apps/english",
-      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json"
+      "manifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+      "runtimeNote": "Same GA-HEADER shared script, load exactly once; underlying guide/identity behavior unchanged."
     },
     {
       "id": "GA-SETTINGS",

@@ -14,7 +14,7 @@
 
 ## 通用模板——表头、时间、导航栏（GA-HEADER / GA-TIME / GA-NAV）
 
-用户指定视觉母版：2026-12-15 08:42 营销 App 中文截图。来源固定提交： [marketing/31076263ee615f02befe15431ee10c737b29528f](https://github.com/goldy-apps/marketing/tree/31076263ee615f02befe15431ee10c737b29528f)。本次是可复用候选代码归档，非跨应用上线；英文同布局、加粗为本次新增，尚未真机验收。旧通用代码本历史档案保留。
+历史参考（仅 GA-TIME 仍适用；表头及导航请使用下方 nav45 现行入口）：2026-12-15 08:42 营销 App 中文截图。来源固定提交： [marketing/31076263ee615f02befe15431ee10c737b29528f](https://github.com/goldy-apps/marketing/tree/31076263ee615f02befe15431ee10c737b29528f)。本次是可复用候选代码归档，非跨应用上线；英文同布局、加粗为本次新增，尚未真机验收。旧通用代码本历史档案保留。
 
 - [通用 CSS](common-code/header-time-navigation/goldy-header-time-navigation.css)：从营销原 CSS 提取首页表头布局及底部导航尺寸、原时间 CSS 全文；仅适配通用选择器、主题变量、取消英文特殊布局与轻字重。
 - [通用 JS](common-code/header-time-navigation/goldy-header-time-navigation.js)：原时间 JS 全文 + 品牌名称和长名适配（不重建真实按钮、不修改存储、账号或业务）。
@@ -29,7 +29,7 @@
 
 ### 接入
 1. 先读目标应用最新 main 和规则。保留实际 header、时间组件、导航以及其事件；body 增加 `data-goldy-common-shell`，并设置 `data-title-zh`、`data-title-en` 为应用实际品牌。已有 `#goldy-onboarding.goldy-header-controls` 及子结构沿用；无相同结构的应用需在保留原功能前提下映射类名。语言按钮按原顺序、使用 aria-pressed 真实状态；先确认语言事件能更新该状态。
-2. 在原 CSS 后引入通用 CSS；清除目标应用对三模块的冲突旧覆盖，而不是并存两套布局。保留应用主题变量 --ga-* / --gh-*，保留英语透明背景。导航实际容器加 `data-goldy-main-nav`；原栏目、图标及路由不动，非 SVG 图标与标签分别可标 `data-goldy-nav-icon` / `data-goldy-nav-label`。保留应用实际导航宽度及内容安全区。
+2. 在原 CSS 后引入通用 CSS；清除目标应用对三模块的冲突旧覆盖，而不是并存两套布局。保留应用主题变量 --ga-* / --gh-*，表头与导航以最新英语 nav45 定稿为准。导航实际容器加 `data-goldy-main-nav`；原栏目、图标及路由不动，非 SVG 图标与标签分别可标 `data-goldy-nav-icon` / `data-goldy-nav-label`。保留应用实际导航宽度及内容安全区。
 3. 通用 JS 替换原 goldy-time.js（不能重复加载两个时间监听器）；应按原业务使用 GoldyTime.markup / range 等接口，绑定原日期事件。已有 header.js 继续负责真实分享、语言、登录、设置；新适配器只补名称及字号。不直接复制营销 header.js 的营销专属账号和业务逻辑。旧标题缩放逻辑如有冲突须先删除/适配。
 4. 对照用户截图验收；不同语言只换文字，不改变固定区域；窄屏长名自适应；真实按钮、滚轮、日期统计、导航选中状态、原路由和安全区均需验证。没有业务日期栏或主导航的页面不新增假功能。没有验证不得宣称像素级一致。
 
@@ -82,7 +82,7 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 
 ### GA-VERSION / GA-HEADER 连续场景（20261215-1232）
 - [GA-VERSION 透明底 CSS](common-code/releases/20261215-1232/goldy-version.css) 以固定发布路径直接引用，保留现有真实版本渲染、字号与底部导航安全区；不加独立背景、分隔装饰线或阴影。
-- 可切换大场景首页采用实际选择的场景为唯一连续背景层，透明表头、场景内容及透明版本号同步叠加其上，其他业务页保留主题背景，底部导航与指引白色窗口原样。场景资源、状态与切换回调由应用传入，禁止重复铺图。
+- 可切换大场景首页采用实际选择的场景为唯一连续背景层，表头历史透明样式已由英语 nav45 半透明主题底框取代；场景内容与透明版本号仍叠加其上，其他业务页保留主题背景，底部导航与指引白色窗口原样。场景资源、状态与切换回调由应用传入，禁止重复铺图。
 - 本次接入命理，其他应用不自动覆盖；真机视觉验收待完成。
 
 ### GA-ACCOUNT 运行入口（20261215-1239，接入候选；首屏缺陷未修复）
@@ -116,3 +116,10 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 
 ### GA-NAV 云盘尺寸归属 20261215-1410
 - 唯一现行候选路径 /english/shared/navigation/20261215-1410/goldy-nav.css；英语提交 e17169525c7ccdeb35592626c9fafdfd5384677a；直接源 drive@0485d0bc150943753d508bb6ebd0c1e78597f909。实际云盘 `album.css` 的 max-width 780px 加 `goldy-compact-nav.css` 的实际几何及 `goldy-drive-singleline.css` 的单行约束，适配共享选择器。取代1401营销入口，旧文件仅追溯，不再由英语 `v6418-ui.css` 引用。
+
+## GA-HEADER / GA-NAV 现行唯一引用（英语 nav45）
+
+- 正式视觉源 [英语固定提交](https://github.com/goldy-apps/english/tree/be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd)；共享运行实现 [提交](https://github.com/goldy-apps/english/tree/cc55e260dd0e08e68861b09e56cbda2475316df3)。真实源文件、依赖、加载顺序及参数见 [current manifest](https://goldy-apps.github.io/english/shared/chrome/current/manifest.json)，固定版本 [manifest](https://goldy-apps.github.io/english/shared/chrome/20261215-nav45/manifest.json)，[源码备份](common-code/backup/GA-CHROME/20261215-nav45/manifest.json)（包括原文件 blob）。历史1401/1410/透明表头记录不再作为新接入入口。
+- **实际加载**：目标应用先加载 manifest 中的原共享表头、指引、账号及分享 CSS；再加载 `/english/shared/chrome/current/goldy-header.css` 和 `/english/shared/chrome/current/goldy-nav.css`，在旧本地布局 CSS 之后；移除冲突的旧表头/导航覆盖。body 标 `data-goldy-common-shell data-goldy-chrome-follow`；保留 `[data-goldy-header-anchor]` 与真实 `[data-goldy-main-nav]`，后者直接子项保留实际 a/button、图标及标签、选中态。使用目标 APP 浅主题实色变量 `--goldy-shell-theme-light`、原主题墨色及边线，原业务栏目/路由不变。
+- 真实应用适配器先加载，再按 manifest 加载账号 JS、`/english/shared/chrome/current/goldy-header.js`（只加载一次，传入该应用品牌、Logo、语言键、网址、版本、content-root、modal-targets 及真实回调）、语言提示 JS；非英语导航可加载 `/english/shared/chrome/current/goldy-nav-space.js` 并在实际滚动内容使用 `--goldy-nav-space`。英语既有 ResizeObserver 不重复加载。保留适用的 GA-TIME、GA-PAGE-BG 和其他模块，勿将英语业务脚本或四个英语路由作为通用代码。
+- **自动跟随**：以后只更新正式 current 运行入口所指向的共享发布版本，不逐仓库拷贝。固定版本路径及源码归档不可覆写；正式新版本归档后一次切换 current，已接入 APP 随新资源重新加载更新；缓存或固定旧引用可能延迟/不更新。当前仅英语接入，其他 APP 尚未迁移或真机验证。
