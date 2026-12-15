@@ -65,3 +65,9 @@ GA-FIRST / GA-SHARE / GA-INSTALL / GA-ACCOUNT / GA-REGISTER / GA-SETTINGS 对应
 
 ### 指引示意表头接入修正（2026-12-15）
 GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意表头。网格内部 `.goldy-header-row` 须使用 `display:contents`，品牌、Logo、图标分别占列；长名称按实际列宽适配。通用 CSS 必须在应用指引 CSS 后加载，保留大语言按钮及既有账号真实能力。命理截图暴露旧通用代码只覆盖首页的缺口；其他应用逐一适配验证。
+
+### GA-HEADER 透明背景及网页/桌面图标分离（20261215-1217）
+- 用户确认：通用顶部表头默认透明，只复用结构、布局与交互，不引用模板整体背景。时间区域、按钮与应用主体主题保留。
+- 固定版本源码：[GA-HEADER 20261215-1217](common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css)；基准中央提交 `603e87aa438003842e7c3876091560e07b061590`，源文件 `common-code/header-time-navigation/goldy-header-time-navigation.css`。此版本仅调整背景规则；其他布局、时间、导航和业务不变。
+- 已分别确认图标的应用，网页表头与安装确认示意使用各自素材；安装 manifest / apple-touch-icon 保持原确认安装图标。接入时检查本地旧背景覆盖及安装示意图标来源。
+- 本轮仅命理应用实施；中央归档不代表其他应用已上线。真机视觉及系统安装尚未验收。

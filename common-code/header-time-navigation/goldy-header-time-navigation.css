@@ -2,8 +2,8 @@
  * 20261215-0842 request; source commit 31076263ee615f02befe15431ee10c737b29528f
  * Scope: existing real header, time and main navigation. Never import marketing business styles.
  */
-body[data-goldy-common-shell] #goldy-onboarding.goldy-header-controls{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;min-width:0;margin:0;padding:8px 10px;color:var(--gh-ink);background:var(--gh-bg);border-radius:0 0 12px 12px;letter-spacing:0;box-sizing:border-box;isolation:isolate}
-body[data-goldy-common-shell] #goldy-onboarding.goldy-header-controls::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 14% 26%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 75% 80%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 85% 15%,#fff9 0 1px,transparent 2px),linear-gradient(115deg,transparent 22%,#fff5 41%,transparent 56%);z-index:-1}
+body[data-goldy-common-shell] #goldy-onboarding.goldy-header-controls{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;min-width:0;margin:0;padding:8px 10px;color:var(--gh-ink);background:transparent;border-radius:0 0 12px 12px;letter-spacing:0;box-sizing:border-box;isolation:isolate}
+body[data-goldy-common-shell] #goldy-onboarding.goldy-header-controls::before{display:none!important;content:none!important}
 body[data-goldy-common-shell] #goldy-onboarding .goldy-header-row{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-width:0;width:100%}
 body[data-goldy-common-shell] #goldy-onboarding .goldy-header-logo{width:31px!important;height:31px!important;min-width:31px;flex:none;object-fit:contain!important;margin:0!important;border-radius:7px;box-shadow:none;display:block}
 body[data-goldy-common-shell] #goldy-onboarding .goldy-header-brand{font-size:1rem;line-height:1.2;font-weight:650;white-space:nowrap;flex:1;min-width:0;letter-spacing:0;color:inherit}
@@ -21,7 +21,7 @@ body[data-goldy-common-shell] #goldy-onboarding.goldy-header-controls{
  display:grid!important;grid-template-columns:46.5px minmax(0,1fr) min(126px,38%)!important;
  grid-template-rows:28px 23px!important;column-gap:5px!important;row-gap:3px!important;
  padding:8px 9px!important;min-height:0!important;align-items:center;overflow:hidden;
- background:var(--ga-gradient,var(--gh-bg));color:var(--gh-ink,var(--ga-ink));
+ background:transparent;color:var(--gh-ink,var(--ga-ink));
 }
 body[data-goldy-common-shell] #goldy-onboarding .goldy-header-row{display:contents!important}
 body[data-goldy-common-shell] #goldy-onboarding .goldy-header-logo{grid-column:1;grid-row:1/3!important;align-self:center!important;margin:0!important;width:46.5px!important;height:46.5px!important;min-width:0!important}
@@ -130,3 +130,8 @@ body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark[data-mkt-v
 body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark[data-mkt-visual="register"] #goldy-language-header-sample .goldy-header-languages,body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark #goldy-guide-header-sample .goldy-header-languages{grid-column:3!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px!important}
 body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark #goldy-guide-header-sample{grid-template-rows:28px 23px!important;row-gap:3px!important}
 body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark[data-mkt-visual="register"] #goldy-language-header-sample .goldy-header-languages button,body[data-goldy-common-shell][data-goldy-header-app] #goldy-coachmark #goldy-guide-header-sample .goldy-header-languages button{width:100%!important;min-width:0!important;height:23px!important;min-height:0!important;font-size:10px!important;padding:0!important}
+
+/* GA-HEADER 2026-12-15: all live brand headers inherit the application canvas, never the template fill. */
+body[data-goldy-common-shell] :is(#goldy-onboarding.goldy-header-controls,header:has([data-goldy-header-anchor]),[data-goldy-header-anchor]){background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+body[data-goldy-common-shell] :is(#goldy-onboarding.goldy-header-controls,header:has([data-goldy-header-anchor]),[data-goldy-header-anchor])::before{display:none!important;content:none!important}
+body[data-goldy-common-shell] :is(#goldy-onboarding.goldy-header-controls,header:has([data-goldy-header-anchor]),[data-goldy-header-anchor])::after{display:none!important;content:none!important}
