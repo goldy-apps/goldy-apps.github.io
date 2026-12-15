@@ -1,0 +1,27 @@
+{
+  "module": "GA-ACCOUNT/GA-REGISTER + GA-FIRST language hint",
+  "version": "20261215-1311",
+  "status": "integration-candidate",
+  "source": {
+    "repository": "goldy-apps/period",
+    "commit": "dc230dd6e1ca0817e10b94828fa77fb0920cf2b5",
+    "blob": "0490470d5246c8783b074820acbab4720e9d1d9b",
+    "path": "goldy-period-account.js"
+  },
+  "hintSource": {
+    "repository": "goldy-apps/marketing",
+    "commit": "884d711b102c6fa7d00dc0d6b7cf72ec9a752ef0",
+    "blob": "90e0af18440f8e4cdb64cccc83f326cee1cadf94"
+  },
+  "scripts": [
+    "/common-code/releases/20261215-1311/goldy-account.js",
+    "/common-code/releases/20261215-1311/goldy-language-hint.js"
+  ],
+  "styles": [
+    "/common-code/releases/20261215-1311/goldy-account.css"
+  ],
+  "loadOrder": "account CSS and deferred account script before app guide; hint deferred after guide",
+  "interface": "GoldyAccount.mount(context), clear(), state(), available; localNoticeZh/localNoticeEn",
+  "sourceRuntimePinned": true,
+  "verification": "Source transform checked; browser/real Firebase validation pending"
+}
