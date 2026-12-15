@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-live-reference-policy",
+  "revision": "20261215-shared-cards",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -14,7 +14,8 @@
     "GA-NAV geometry now follows actual Marketing 0925; English owner fixed path, candidate until device verification.",
     "1410 supersedes Marketing geometry with current Drive runtime as requested; English source updated, physical device checks pending.",
     "English nav45 user-approved top/bottom design supersedes prior transparent header/Drive geometry. GA-HEADER and GA-NAV support approved current follow mode; immutable source and release retained; cross-app runtime/device checks pending.",
-    "User final policy applies live shared references to all modules, not only chrome. This registry update changes policy/metadata, not remaining legacy runtime paths or app deployments."
+    "User final policy applies live shared references to all modules, not only chrome. This registry update changes policy/metadata, not remaining legacy runtime paths or app deployments.",
+    "GA-HOME-CARDS registered: actual shared English cards consumed by English and Memory; source integration committed, device/Pages verification pending."
   ],
   "modules": [
     {
@@ -328,6 +329,29 @@
       "requiredUpdateMode": "follow-approved-current",
       "backupUsage": "recovery-only",
       "followStatus": "missing-shared-runtime"
+    },
+    {
+      "id": "GA-HOME-CARDS",
+      "name": "小天使首页通用功能卡片",
+      "depends": [],
+      "runtime": [
+        "/english/shared/home/current/goldy-home-cards.js"
+      ],
+      "source": "goldy-apps/english@d9f285ce6fcca58c21b7f344b9a79f20092a1ad8",
+      "owner": "goldy-apps/english",
+      "status": "candidate",
+      "checks": [
+        "英语实际听说读写和目标业务分类共用渲染器",
+        "仅替换业务名称图标回调",
+        "同主题透明及圆角、尺寸、单行标签",
+        "无本地重复卡片 CSS",
+        "真实点击及移动端显示"
+      ],
+      "updateMode": "follow-approved-current",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "English and Memory source connected; Pages/device validation pending",
+      "exception": "Only for apps with equivalent shared angel-home cards"
     }
   ],
   "primaryTemplateOwner": "goldy-apps/english",
