@@ -113,3 +113,6 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 
 ### GA-NAV 唯一尺寸归属 20261215-1401
 - [共享样式](https://goldy-apps.github.io/english/shared/navigation/20261215-1401/goldy-nav.css)，英语提交 f008e9d3849b907ed2aa84b69c9e0ebd4ebbb928；来源营销 0925 的实际 `goldy-header-time-navigation.css` 中 GA-NAV 规则，适配通用选择器，保留尺寸及实际业务菜单。英语 `v6418-ui.css` 直接 import 固定共享入口，清除旧 38.4px/540px 几何覆盖；[manifest](https://goldy-apps.github.io/english/shared/navigation/20261215-1401/manifest.json) 登记。规则以横向100%最大1000px、自然高度与实际安全区为准，非单独写死按钮总高度。其余应用仍需实际接入核验。当前候选，未完成真机及 Pages 验证。
+
+### GA-NAV 云盘尺寸归属 20261215-1410
+- 唯一现行候选路径 /english/shared/navigation/20261215-1410/goldy-nav.css；英语提交 e17169525c7ccdeb35592626c9fafdfd5384677a；直接源 drive@0485d0bc150943753d508bb6ebd0c1e78597f909。实际云盘 `album.css` 的 max-width 780px 加 `goldy-compact-nav.css` 的实际几何及 `goldy-drive-singleline.css` 的单行约束，适配共享选择器。取代1401营销入口，旧文件仅追溯，不再由英语 `v6418-ui.css` 引用。
