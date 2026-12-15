@@ -110,3 +110,6 @@ GA-HEADER 通用 CSS/JS 同时适配首次指引、注册及安装末步示意�
 ### 第一引用库 20261215-1332（英语已接入候选）
 - [运行 manifest](https://goldy-apps.github.io/english/shared/onboarding/20261215-1332/manifest.json)，英语提交 13dcbabad5a04d3ffd8a97cdb62a7f34f8fbedc7。本轮只更新共享账号、表头/新人指引运行 JS、公开 Firebase 配置；其余 1324 已归属样式和语言提示原路径直接引用，不重复复制。按 manifest 混合固定版本引用，勿自行猜测目录。
 - 已按用户授权切换英语测试账号与学习同步到统一项目，使用共享实例并隔离旧测试命名空间。JavaScript 语法及静态引用检查通过；真实服务及手机未验。中央旧版本保留作历史和既有引用，不覆盖。
+
+### GA-NAV 唯一尺寸归属 20261215-1401
+- [共享样式](https://goldy-apps.github.io/english/shared/navigation/20261215-1401/goldy-nav.css)，英语提交 f008e9d3849b907ed2aa84b69c9e0ebd4ebbb928；来源营销 0925 的实际 `goldy-header-time-navigation.css` 中 GA-NAV 规则，适配通用选择器，保留尺寸及实际业务菜单。英语 `v6418-ui.css` 直接 import 固定共享入口，清除旧 38.4px/540px 几何覆盖；[manifest](https://goldy-apps.github.io/english/shared/navigation/20261215-1401/manifest.json) 登记。规则以横向100%最大1000px、自然高度与实际安全区为准，非单独写死按钮总高度。其余应用仍需实际接入核验。当前候选，未完成真机及 Pages 验证。

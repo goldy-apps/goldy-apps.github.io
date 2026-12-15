@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-1332",
+  "revision": "20261215-1401",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -10,7 +10,8 @@
     "GA-ACCOUNT/GA-REGISTER fixed central runtime 20261215-1311 is a candidate pending real-service and device checks.",
     "A limited scope may be explicitly authorized but cannot be labeled full synchronization.",
     "English-first template owner registry established; onboarding candidate source migrated from running Destiny UI, plus 1311 account/hint components. New entry is not yet production verified; existing references remain until authorized migration.",
-    "English user authorized test reset, no migration. English homepage source is now integrated with shared onboarding 1332 and unified Firebase instance; real auth/Firestore and device deployment remain unverified."
+    "English user authorized test reset, no migration. English homepage source is now integrated with shared onboarding 1332 and unified Firebase instance; real auth/Firestore and device deployment remain unverified.",
+    "GA-NAV geometry now follows actual Marketing 0925; English owner fixed path, candidate until device verification."
   ],
   "modules": [
     {
@@ -86,16 +87,25 @@
       "name": "底部主导航",
       "depends": [],
       "runtime": [
-        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+        "/english/shared/navigation/20261215-1401/goldy-nav.css"
       ],
-      "source": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "source": "goldy-apps/english@f008e9d3849b907ed2aa84b69c9e0ebd4ebbb928",
       "status": "candidate",
       "checks": [
         "原栏目与路由",
         "真实选中态",
-        "导航安全区"
+        "导航安全区",
+        "营销真实宽度 min(100%,1000px)",
+        "营销真实内容自然高、安全区无重复",
+        "删除旧专属尺寸覆盖"
       ],
-      "exception": "no-existing-navigation"
+      "exception": "no-existing-navigation",
+      "previousRuntime": [
+        "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+      ],
+      "previousSource": "goldy-apps/marketing@31076263ee615f02befe15431ee10c737b29528f",
+      "owner": "goldy-apps/english",
+      "manifest": "/english/shared/navigation/20261215-1401/manifest.json"
     },
     {
       "id": "GA-SHARE",
