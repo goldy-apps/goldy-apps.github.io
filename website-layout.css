@@ -22,3 +22,11 @@ body[data-website-home] #website-home-frame{width:100%;max-width:none;margin:0}
 #app .website-series-intro :is(h1,p,.eyebrow){color:inherit}
 #app .website-app-grid .drive-shortcut-name{font-size:clamp(8px,2.6vw,13px)}
 html[lang=en] #app .website-app-grid .drive-shortcut-name{font-size:clamp(7px,2.2vw,13px)}
+
+/* Host-only legal language visibility and actual text-size response. Shared profile/header styles remain in English. */
+.website-legal [data-website-legal-lang][hidden],#website-profile-fallback[hidden]{display:none!important}
+html[data-goldy-text-size] #app .website-legal{font-size:calc(1rem * var(--goldy-font-scale,1))}
+html[data-goldy-text-size] #app .website-legal h1{font-size:1.5em}html[data-goldy-text-size] #app .website-legal h2{font-size:1.15em}
+html[data-goldy-text-size] #app .website-app-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(82px,calc((100% - 16px)/3 * var(--goldy-font-scale,1)))),1fr))}
+html[data-goldy-text-size] #app .website-app-grid .drive-shortcut-name{font-size:calc(12px * var(--goldy-font-scale,1));white-space:normal;overflow-wrap:anywhere}
+html[data-goldy-text-size] #app .website-app-grid .drive-shortcut-label{min-height:calc(25px * var(--goldy-font-scale,1))}
