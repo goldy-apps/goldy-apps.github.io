@@ -1,0 +1,13 @@
+/* Official website business layout only; chrome and palette are loaded from the common entry; app covers use the existing Drive shortcut template. */
+html,body{margin:0;min-height:100%;color:var(--gh-ink,#79521e);background:var(--goldy-page-bg,#fffdf8);font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}
+body>header{border:0;background:transparent;color:inherit}#app{max-width:780px;margin:auto;padding:12px 12px calc(var(--goldy-nav-space,75px) + 16px)}
+.website-fallback-brand{display:flex;align-items:center;gap:8px;padding:8px 12px;color:inherit;text-decoration:none}body:has(#goldy-onboarding) .website-fallback-brand{display:none}body:has(#goldy-release-version) .website-version-fallback{display:none}
+body:not([data-goldy-chrome-state=ready]) #nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#fffdf8;padding:6px 2px;z-index:500}body:not([data-goldy-chrome-state=ready]) #nav>a{display:grid;justify-items:center;font-size:12px;flex:1;color:inherit;text-decoration:none}#nav svg{width:23px;height:23px}
+#website-home-scene{background-position:center;background-size:cover;position:relative}#website-home-frame{display:block;width:100%;border:0;min-height:350px;background:transparent}#website-home-scene[data-failed] #website-home-frame{display:none}#website-home-status{padding:12px}
+.website-app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+#app .website-app-grid .drive-shortcut{aspect-ratio:1;height:auto;width:100%;min-height:0;display:block;text-decoration:none}
+#app .website-app-grid .drive-shortcut-cover>img{object-fit:cover}
+#app .website-app-grid .drive-shortcut-label{height:auto;min-height:25px;justify-content:center;padding:6px 3px;box-shadow:0 -3px 9px #0002;line-height:1.2}
+#app .website-app-grid .drive-shortcut-name{text-align:center;font-size:clamp(9px,2.8vw,13px);text-overflow:clip;overflow:visible;flex:none;max-width:100%;white-space:nowrap}
+.website-section{margin-block:16px}.website-section h2{font-size:18px}.website-legal{line-height:1.7;overflow-wrap:anywhere}.website-footer{padding:12px;text-align:center;font-size:12px}.website-footer a{color:inherit}.website-version-fallback{text-align:center;font-size:11px;background:transparent;color:inherit}.website-legacy,.website-descriptions{font-size:13px;margin-top:16px}#website-account{font:inherit;padding:8px 12px}
+@media(max-width:520px){.website-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
