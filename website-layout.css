@@ -4,10 +4,21 @@ body>header{border:0;background:transparent;color:inherit}#app{max-width:780px;m
 .website-fallback-brand{display:flex;align-items:center;gap:8px;padding:8px 12px;color:inherit;text-decoration:none}body:has(#goldy-onboarding) .website-fallback-brand{display:none}body:has(#goldy-release-version) .website-version-fallback{display:none}
 body:not([data-goldy-chrome-state=ready]) #nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#fffdf8;padding:6px 2px;z-index:500}body:not([data-goldy-chrome-state=ready]) #nav>a{display:grid;justify-items:center;font-size:12px;flex:1;color:inherit;text-decoration:none}#nav svg{width:23px;height:23px}
 #website-home-scene{background-position:center;background-size:cover;position:relative}#website-home-frame{display:block;width:100%;border:0;min-height:350px;background:transparent}#website-home-scene[data-failed] #website-home-frame{display:none}#website-home-status{padding:12px}
-.website-app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.website-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #app .website-app-grid .drive-shortcut{aspect-ratio:1;height:auto;width:100%;min-height:0;display:block;text-decoration:none}
 #app .website-app-grid .drive-shortcut-cover>img{object-fit:cover}
 #app .website-app-grid .drive-shortcut-label{height:auto;min-height:25px;justify-content:center;padding:6px 3px;box-shadow:0 -3px 9px #0002;line-height:1.2}
 #app .website-app-grid .drive-shortcut-name{text-align:center;font-size:clamp(9px,2.8vw,13px);text-overflow:clip;overflow:visible;flex:none;max-width:100%;white-space:nowrap}
 .website-section{margin-block:16px}.website-section h2{font-size:18px}.website-legal{line-height:1.7;overflow-wrap:anywhere}.website-footer{padding:12px;text-align:center;font-size:12px}.website-footer a{color:inherit}.website-version-fallback{text-align:center;font-size:11px;background:transparent;color:inherit}.website-legacy,.website-descriptions{font-size:13px;margin-top:16px}#website-account{font:inherit;padding:8px 12px}
-@media(max-width:520px){.website-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Website-only host layout; no shared angel or chrome changes. */
+body[data-website-home] #app{max-width:none;width:100%;margin:0;padding:0 0 calc(var(--goldy-nav-space,75px) + 16px);background:transparent!important}
+body[data-website-home][data-website-scene-ready]::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--website-scene-image) center center/cover no-repeat}
+body[data-website-home] #app{position:relative;z-index:1}
+body[data-website-home] #website-home-scene{width:100%;margin:0;background:transparent!important}
+body[data-website-home] #website-home-frame{width:100%;max-width:none;margin:0}
+#app .website-series-intro{background:transparent;color:inherit;box-shadow:none;border:0;border-radius:0;padding:12px 0;justify-content:center;text-align:center;gap:8px}
+#app .website-series-intro .lead{min-width:0;flex-basis:100%}
+#app .website-series-intro :is(h1,p,.eyebrow){color:inherit}
+#app .website-app-grid .drive-shortcut-name{font-size:clamp(8px,2.6vw,13px)}
+html[lang=en] #app .website-app-grid .drive-shortcut-name{font-size:clamp(7px,2.2vw,13px)}
