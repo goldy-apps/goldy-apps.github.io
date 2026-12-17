@@ -35,7 +35,7 @@ const screen=node('section');screen.id='website-account-screen';screen.hidden=tr
 let route='me',editKey='',activeUid='',previousOverflow='',busy=false;
 function close(){route='me';activeUid='';screen.hidden=true;screen.replaceChildren();document.body.style.overflow=previousOverflow;instance.refresh();decorate()}
 function open(){const u=user();if(!u?.uid||!u.emailVerified){actions.account?.();return}activeUid=u.uid;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';screen.hidden=false;route='account';draw()}
-function decorate(){const wrap=host.querySelector('.goldy-profile');if(!wrap)return;const first=wrap.querySelector('.gp-card:first-child .gp-row:first-child');if(!first||first.querySelector('.gp-copy strong')?.textContent!=='Goldy Account')return;const b=hero(user(),false,open);b.disabled=!actions.account;first.remove();wrap.prepend(b)}
+function decorate(){const wrap=host.querySelector('.goldy-profile');if(!wrap)return;const first=wrap.querySelector('.gp-card:first-child .gp-row:first-child');if(!first||first.querySelector('.gp-copy strong')?.textContent!=='Goldy Account')return;const b=hero(user(),false,open);b.disabled=!actions.account;const slot=first.parentElement;first.remove();if(slot.classList.contains('gp-website-account-slot')&&!slot.children.length)slot.remove();wrap.prepend(b)}
 const observer=new MutationObserver(decorate);observer.observe(host,{childList:true,subtree:true});decorate();
 function goto(next,k){if(busy)return;route=next;editKey=k||'';draw()}
 function top(shell,title,back){const h=node('div','ga-top'),b=btn('ga-back',null,back);b.setAttribute('aria-label',t('返回','Back'));b.append(svg('M15 4l-8 8 8 8'));h.append(b,node('span','',title));shell.append(h)}
