@@ -12,6 +12,8 @@ function ownsCache(app,name){return app==='website'?name===websiteCacheName:vali
 function ownRequest(req,scope){try{const u=new URL(req.url),s=new URL(scope);return req.method==='GET'&&u.origin===s.origin&&(s.pathname==='/'?websiteAsset(u):u.pathname.startsWith(s.pathname))&&!u.searchParams.has('token')&&!u.searchParams.has('access_token')}catch{return false}}
 async function inspectCache(app,scope,storage=window.caches){if(!storage)throw Error('Cache API unavailable');const entries=[];let bytes=0,unknown=0;for(const name of await storage.keys()){if(!ownsCache(app,name))continue;const cache=await storage.open(name);for(const req of await cache.keys()){if(!ownRequest(req,scope))continue;entries.push({name,req});try{const res=await cache.match(req);if(!res||res.type==='opaque')throw Error('size unavailable');bytes+=(await res.blob()).size}catch{unknown++}}}return {entries,bytes,unknown}}
 async function clearCache(app,scope,entries,storage=window.caches){let count=0,failed=0;for(const {name,req} of entries){if(!ownsCache(app,name)||!ownRequest(req,scope))continue;try{if(!(await storage.keys()).includes(name))continue;const cache=await storage.open(name);if(await cache.delete(req))count++}catch{failed++}}return {count,failed}}
+// 20261217-1509: a remembered account is evidence of a prior binding, not a live token or a backup.
+function recordedDriveBinding(uid,storage){if(typeof uid!=='string'||!uid)return false;try{const v=JSON.parse(storage.getItem('goldy.album.driveHintV1:uid:'+uid)||'null');return typeof v==='string'&&v.trim().length>0}catch{return false}}
 function mount(host,opt){
  if(!host||!validApp(opt?.app))throw Error('Invalid personal centre host/app');
  const t=(z,e)=>opt.lang?.()==='en'?e:z,app=opt.app,scope=new URL(app==='website'?'/':'/'+app+'/',location.origin).href;
@@ -21,6 +23,7 @@ function mount(host,opt){
  const status=()=>{try{const p=JSON.parse(localStorage.getItem(prefKey())||'{}');return {official:p.official===true,personal:p.personal===true,types:types.filter(([id])=>Array.isArray(p.types)&&p.types.includes(id)).map(([id])=>id)}}catch{return {official:false,personal:false,types:[]}}};
  const store=p=>{try{localStorage.setItem(prefKey(),JSON.stringify(p));return true}catch{return false}};
  const call=key=>typeof opt.actions?.[key]==='function'?opt.actions[key]:null;
+ function personalDriveDescription(){const u=user();let remembered=false;try{remembered=recordedDriveBinding(u?.uid,window.localStorage)}catch{};return remembered?t('已记录绑定 · 同步待接通','Binding recorded · Sync pending'):t('授权状态未核实 · 同步待接通','Authorization unverified · Sync pending')}
  const size=()=>cacheError?t('无法读取','Unavailable'):cacheInfo?(cacheInfo.unknown?'≥ ':'')+(cacheInfo.bytes>0&&cacheInfo.bytes<5243?'< 0.01 MB':(cacheInfo.bytes/1048576).toFixed(2)+' MB'):'…';
  function row(parent,icon,label,desc,action,end,disabled=false){const r=node(action?'button':'div','gp-row');if(action){r.type='button';r.onclick=action;r.disabled=disabled}const copy=node('div','gp-copy');copy.append(node('strong','',label));if(desc)copy.append(node('small','',desc));r.append(svg(icon),copy);if(end)r.append(end);else if(action)r.append(svg('arrow'));parent.append(r);return r}
  function card(label){const c=node('section','gp-card');if(label)c.append(node('h3','',label));wrap.append(c);return c}
@@ -48,7 +51,7 @@ function mount(host,opt){
  title(t('隐私与数据安全','Privacy & data security'));const policy=card(t('我的应用，你的数据，由你做主。','My app. Your data. Your choice.'));policy.append(node('p','gp-note',t('规划：私人内容优先由用户选择仅本机或个人 Google Drive 保存；品牌 AWS 保存业务及必要账号数据，Cloudflare R2 保存公共文件。个人云盘15 GB由Drive、Gmail与Photos共享。','Planned: users choose device-only or their own Google Drive for private content; brand AWS stores operational and essential account data, and Cloudflare R2 stores public files. The personal 15 GB allowance is shared with Gmail and Photos.')),node('p','gp-note',t('经明确授权且容量允许时，官方云端仅提供七天临时备份，计划到期前提醒并自动删除临时副本；仅本机模式换设备须自行迁移。ChatGPT 等第三方须独立授权。','With explicit consent and available capacity, brand cloud will offer temporary backups only, with planned advance expiry reminders and automatic deletion after seven days. Device-only migration requires a user-managed backup. Third parties such as ChatGPT require separate authorization.')),node('p','gp-note',t('以上为待部署、待验证的规则，不代表当前开关已执行储存隔离或七天删除；原有各应用的同步及必要账号、安全与法定留存不变。','These rules are pending deployment and verification; current switches do not enforce storage isolation or seven-day deletion. Existing app sync and essential account, security and legally required retention remain unchanged.')));const privacyLink=node('a','gp-note',t('查看完整隐私政策','Read the full privacy policy'));privacyLink.href='https://goldy-apps.github.io/privacy/';policy.append(privacyLink);const p=status(),c=card(t('数据保存与备份','Data & backup'));
  row(c,'phone',t('本机保存','On this device'),null,null,node('span','gp-value',t('本机','Local')));
  toggle(c,'database',t('Goldy 官方临时备份','Goldy temporary backup'),opt.officialStatus?.()||t('备份偏好 · 待接通','Backup preference · Pending'),'official',p);
- toggle(c,'cloud',t('我的个人云盘','My personal Drive'),t('独立备份 · 尚未绑定','Independent backup · Not connected'),'personal',p);
+ toggle(c,'cloud',t('我的个人云盘','My personal Drive'),personalDriveDescription(),'personal',p);
  c.append(node('p','gp-note',t('计划保存方式：','Preferred storage: ')+(p.official&&p.personal?t('本机＋个人云盘＋官方临时备份','Device + personal Drive + temporary backup'):p.official?t('本机＋Goldy官方临时备份','Device + Goldy temporary backup'):p.personal?t('本机＋个人云盘','Device + personal Drive'):t('仅本机','Device only'))));
  const choices=card(t('选择备份内容','Choose backup content'));
  for(const [id,z,e] of types){const l=node('label','gp-choice'),i=node('input');i.type='checkbox';i.checked=p.types.includes(id);i.onchange=()=>changePrefs({...p,types:i.checked?[...p.types,id]:p.types.filter(x=>x!==id)});l.append(node('span','',t(z,e)),i);choices.append(l)}
@@ -58,6 +61,10 @@ function mount(host,opt){
  }
  async function scan(){try{cacheInfo=await inspectCache(app,scope);cacheError=false}catch{cacheInfo=null;cacheError=true}draw()}
  if(app==='website')window.addEventListener('goldy:website-cache-ready',()=>void scan());
+ const refreshDriveDescription=()=>{if(wrap.isConnected&&route==='security')draw()};
+ window.addEventListener('storage',e=>{if(e.key===null||e.key==='goldy.album.driveHintV1:uid:'+user()?.uid)refreshDriveDescription()});
+ window.addEventListener('goldy:account-settled',refreshDriveDescription);
+ window.addEventListener('pageshow',refreshDriveDescription);
  draw();void scan();return {refresh:draw,open(next){if(!['me','security','cache','about',...(app==='website'?['settings','contact']:[])].includes(next))return;route=next;draw();if(next==='cache')void scan()}};
 }
 window.GoldyPersonalCenter={mount,inspectCache,clearCache,ownsCache,ownRequest};
