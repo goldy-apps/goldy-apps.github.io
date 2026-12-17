@@ -9,7 +9,14 @@ get theme(){return available()?.openTheme?()=>available().openTheme():null},
 get language(){return available()?.chooseLanguage?()=>available().chooseLanguage():null},
 get share(){return document.getElementById('goldy-header-share')?()=>document.getElementById('goldy-header-share')?.click():null},
 get install(){return available()?.openGuide?()=>available().openGuide():null}};
-const instance=window.GoldyPersonalCenter.mount(host,{app:opt.app||'website',lang,user,brand:opt.brand||(()=>t('金耀系列应用','Goldy Apps')),actions});
+const profileApi=()=>available()?.profile;
+const inline=(opt.app||'website')==='website'?{
+ getThemes:()=>profileApi()?.getThemes(),getTheme:()=>profileApi()?.getTheme(),getLanguage:()=>profileApi()?.getLanguage(),
+ setTheme:id=>available()?.setTheme?.(id),setLanguage:id=>available()?.setLanguage?.(id),
+ getShareUrl:()=>profileApi()?.getShareUrl(),copyLink:()=>profileApi()?.copyLink(),mountInstall:(target,done)=>profileApi()?.mountInstall(target,done),unmountInstall:()=>profileApi()?.unmountInstall()
+}:null;
+const instance=window.GoldyPersonalCenter.mount(host,{app:opt.app||'website',lang,user,brand:opt.brand||(()=>t('金耀系列应用','Goldy Apps')),actions,inline});
+if(inline&&window.GoldyOnboardingAdapter){window.GoldyOnboardingAdapter.openSettings=()=>instance.open('settings');window.GoldyOnboardingAdapter.openShare=()=>instance.open('share')}
 const apps=[
 ['英语','English','/english/','/english/goldy-icon-f065b48025-180.png'],
 ['云盘','Drive','/drive/','/drive/goldy-album-icon-27592f8be8-180.png'],
