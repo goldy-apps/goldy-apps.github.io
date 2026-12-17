@@ -16,7 +16,7 @@ const inline=profileApi()?{
  getShareUrl:()=>profileApi()?.getShareUrl(),copyLink:()=>profileApi()?.copyLink(),mountInstall:(target,done)=>profileApi()?.mountInstall(target,done),unmountInstall:()=>profileApi()?.unmountInstall()
 }:null;
 const instance=window.GoldyPersonalCenter.mount(host,{app:opt.app||'website',layout:'website',lang,user,brand:opt.brand||(()=>t('金耀系列应用','Goldy Apps')),actions,inline});
-if(inline&&window.GoldyOnboardingAdapter){window.GoldyOnboardingAdapter.openSettings=()=>instance.open('settings');window.GoldyOnboardingAdapter.openShare=()=>instance.open('share')}
+if(inline&&(opt.app||'website')==='website'&&window.GoldyOnboardingAdapter){window.GoldyOnboardingAdapter.openSettings=()=>instance.open('settings');window.GoldyOnboardingAdapter.openShare=()=>instance.open('share')}
 const apps=[
 ['英语','English','/english/','/english/goldy-icon-f065b48025-180.png'],
 ['云盘','Drive','/drive/','/drive/goldy-album-icon-27592f8be8-180.png'],
