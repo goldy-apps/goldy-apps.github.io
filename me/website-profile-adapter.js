@@ -14,6 +14,7 @@ const refresh=()=>instance.refresh();let accountObserved=false;
 function ready(){refresh();if(!accountObserved&&window.GoldyAccount?.whenReady){accountObserved=true;Promise.resolve(window.GoldyAccount.whenReady()).then(refresh,refresh)}}
 document.addEventListener('goldy:chrome-ready',ready);
 for(const event of ['goldy:languagechange','goldy:account-settled','pageshow'])window.addEventListener(event,ready);
-if(typeof MutationObserver==='function')new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+let lastLanguage=lang();
+if(typeof MutationObserver==='function')new MutationObserver(()=>{const current=lang();if(current===lastLanguage)return;lastLanguage=current;refresh()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.GoldyChromeReady?.then?.(ready,refresh);ready();
 })();
