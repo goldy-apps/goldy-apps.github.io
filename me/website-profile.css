@@ -53,3 +53,27 @@
 #website-profile .gp-menu-trailing{display:flex;align-items:center;gap:8px;flex:none}
 #website-profile .gp-website-menu .gp-value{font-size:12px}
 #app .website-section:has(#website-profile){margin-block:0 16px}
+
+/* 20261217-1538: page-native settings, existing Goldy engine; no overlay. */
+#website-profile .gp-title{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;gap:0;height:55px;margin:0 -12px;padding:0 16px;background:rgba(255,255,255,.6)}
+#website-profile .gp-title h2,#website-profile .gp-title .gp-back{font-size:17px;font-weight:600;line-height:1.25;color:inherit}
+#website-profile .gp-title .gp-back{padding:8px 0;border:0;background:transparent;text-align:left;white-space:nowrap;box-shadow:none}
+html[lang=en] #website-profile .gp-title{grid-template-columns:65px minmax(0,1fr) 12px}
+#website-profile .gp-title h2{margin:0;text-align:center}
+#website-profile .gp-website-theme-list{margin:0 -12px;width:calc(100% + 24px);padding:0;border:0;border-radius:0;background:rgba(255,255,255,.6)}
+#website-profile .gp-theme-row{width:100%;display:flex;align-items:center;gap:15px;min-height:79px;padding:0 19px;background:none;border:0;border-radius:0;box-shadow:none;color:inherit;text-align:left;font:inherit}
+#website-profile .gp-theme-swatch{width:51px;height:51px;border-radius:11px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 1px #7775}
+#website-profile .gp-theme-swatch svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#website-profile .gp-theme-detail{flex:1;min-width:0;min-height:79px;border-bottom:1px solid var(--gh-border);display:flex;align-items:center;gap:9px}
+#website-profile .gp-theme-row:last-child .gp-theme-detail{border-bottom:0}
+#website-profile .gp-theme-name{font-size:16px;font-weight:550}
+#website-profile .gp-theme-check{width:23px;height:23px;margin-left:auto;border-radius:50%;display:grid;place-items:center;flex:none}
+#website-profile .gp-theme-check.selected{background:var(--goldy-theme-base);border:1px solid var(--gh-ink);color:var(--gh-ink)}
+#website-profile .gp-inline-share{background:rgba(255,255,255,.6);border:0;border-radius:0;padding:10px 18px}
+#website-profile .gp-inline-share .gp-note{overflow-wrap:anywhere}
+#website-profile .gp-inline-install{width:100%;min-width:0}
+#website-profile #goldy-coachmark[data-inline-profile]{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:rgba(255,255,255,.6)!important;z-index:auto!important}
+#website-profile #goldy-coachmark[data-inline-profile] #goldy-guide-heading-row{display:none!important}
+#website-profile #goldy-coachmark[data-inline-profile] #goldy-guide-body{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important}
+#website-profile #goldy-coachmark[data-inline-profile] #goldy-guide-nav{position:static!important}
+#website-profile #goldy-coachmark[data-inline-profile] :is(#goldy-guide-help,#goldy-guide-title){white-space:normal!important}
