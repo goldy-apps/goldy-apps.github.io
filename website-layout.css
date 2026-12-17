@@ -22,3 +22,34 @@ body[data-website-home] #website-home-frame{width:100%;max-width:none;margin:0}
 #app .website-series-intro :is(h1,p,.eyebrow){color:inherit}
 #app .website-app-grid .drive-shortcut-name{font-size:clamp(8px,2.6vw,13px)}
 html[lang=en] #app .website-app-grid .drive-shortcut-name{font-size:clamp(7px,2.2vw,13px)}
+
+
+/* Scoped to the Privacy route. Preserve shared chrome and theme. */
+#app .goldy-privacy{max-width:720px;margin:auto;padding:10px 2px 0;line-height:1.7;overflow-wrap:anywhere}
+#app .goldy-privacy [data-policy-lang=en]{display:none}
+html:lang(en) #app .goldy-privacy [data-policy-lang=zh]{display:none}
+html:lang(en) #app .goldy-privacy [data-policy-lang=en]{display:block}
+#app .goldy-privacy .policy-heading{padding:8px 2px 16px}
+#app .goldy-privacy h1{font-size:1.8rem;line-height:1.25;letter-spacing:0;margin:0 0 7px;color:inherit}
+#app .goldy-privacy .policy-date{font-size:.78rem;line-height:1.5;margin:0;color:inherit;opacity:.85}
+#app .goldy-privacy .policy-overview{padding:16px;margin:0 0 18px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 4%,transparent)}
+#app .goldy-privacy h2{font-size:1.12rem;line-height:1.4;margin:0 0 8px;color:inherit;letter-spacing:0}
+#app .goldy-privacy .policy-overview h2{font-size:1.17rem}
+#app .goldy-privacy p{font-size:.93rem;line-height:1.75;margin:0 0 10px}
+#app .goldy-privacy .policy-notice{font-size:.82rem;line-height:1.6}
+#app .goldy-privacy .policy-options{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#app .goldy-privacy .policy-options>div{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:9px 0}
+#app .goldy-privacy .policy-options>div:last-child{padding-bottom:0}
+#app .goldy-privacy .policy-options strong{font-size:.9rem}
+#app .goldy-privacy .policy-options p{font-size:.86rem;margin:2px 0 0}
+#app .goldy-privacy .policy-section{padding:15px 2px 16px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#app .goldy-privacy .policy-section p{color:#374151}
+#app .goldy-privacy .policy-section p:last-child{margin-bottom:0}
+#app .goldy-privacy a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+#app .goldy-privacy code{font-size:.88em;white-space:normal}
+@media(min-width:600px){#app .goldy-privacy .policy-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#app .goldy-privacy .policy-options>div{padding-top:10px}}
+@media(prefers-color-scheme:dark){#app .goldy-privacy .policy-section p{color:inherit}}
+
+/* Website-only legal and series layout */
+#app .website-home-series{max-width:720px;margin:12px auto;padding:0 12px}#website-home-scene[data-ready]~#website-series .website-series-fallback{display:none}#app .website-home-series .website-descriptions{padding:12px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;background:var(--goldy-page-bg,#fffdf8)}
+#app .goldy-privacy .policy-section h3{font-size:1rem;margin:16px 0 6px;color:inherit}#app .website-legal-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 8px;font-size:.85rem}#app .website-legal-links a{color:inherit}#app .goldy-privacy .policy-heading h1{font-size:clamp(1.5rem,5vw,1.8rem)}
