@@ -37,3 +37,19 @@
 #website-account-screen .ga-row .gp-website-avatar svg{width:27px;height:27px}
 #website-account-screen .ga-field{display:block;width:100%;padding:13px;color:inherit;font:inherit;background:white;border:1px solid var(--gh-border,#e3b6c9);border-radius:9px;margin:12px 0}
 #website-account-screen .ga-error{font-size:13px;line-height:1.5;margin:12px 0}
+
+/* Approved WeChat-style full-width groups, website only. Preserve shared theme tokens. */
+#website-profile .goldy-profile{gap:8px}
+#website-profile .goldy-profile[data-route=me] .gp-website-hero{min-height:145px;padding:34px 24px;gap:20px;margin:0 -12px;width:calc(100% + 24px)}
+#website-profile .goldy-profile[data-route=me] .gp-website-avatar{width:65px;height:65px;flex-basis:65px;border-radius:6px}
+#website-profile .goldy-profile[data-route=me] .gp-website-name{font-size:23px;font-weight:650}
+#website-profile .goldy-profile[data-route=me] .gp-website-avatar svg{width:39px;height:39px}
+#website-profile .gp-website-menu{width:calc(100% + 24px);max-width:none;margin:0 -12px;padding:0;border:0;border-radius:0;background:#fff;overflow:hidden}
+#website-profile .gp-website-menu .gp-row{position:relative;height:55px;min-height:55px;padding:0 18px;gap:17px;border:0;border-radius:0}
+#website-profile .gp-website-menu .gp-row:not(:last-child)::after{content:'';position:absolute;left:58px;right:0;bottom:0;height:1px;background:var(--gh-border,var(--me-edge,#e6cbd8));pointer-events:none}
+#website-profile .gp-website-menu .gp-copy strong{font-size:16px;font-weight:400;overflow-wrap:normal}
+#website-profile .gp-website-menu .gp-row>svg:first-child{width:23px;height:23px}
+#website-profile .gp-website-menu .gp-row>svg:last-child:not(:first-child),#website-profile .gp-menu-trailing>svg{width:17px;height:17px;opacity:.6}
+#website-profile .gp-menu-trailing{display:flex;align-items:center;gap:8px;flex:none}
+#website-profile .gp-website-menu .gp-value{font-size:12px}
+#app .website-section:has(#website-profile){margin-block:0 16px}
