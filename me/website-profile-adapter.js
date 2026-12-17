@@ -1,15 +1,15 @@
 /* Website-only GA-ME adapter: approved profile layout; existing shared settings and login guide untouched. */
 (()=>{'use strict';
-const host=document.getElementById('website-profile');
-if(!host||!window.GoldyPersonalCenter)return;
-const lang=()=>document.documentElement.lang.toLowerCase().startsWith('en')?'en':'zh',t=(z,e)=>lang()==='en'?e:z,available=()=>window.GoldyOnboarding,user=()=>window.GoldyAccount?.state?.()||null;
-const actions={
+function mountWebsiteProfile(host,opt={}){
+if(!host||!window.GoldyPersonalCenter)return null;
+const lang=opt.lang||(()=>document.documentElement.lang.toLowerCase().startsWith('en')?'en':'zh'),t=(z,e)=>lang()==='en'?e:z,available=()=>window.GoldyOnboarding,user=opt.user||(()=>window.GoldyAccount?.state?.()||null);
+const actions=opt.actions||{
 get account(){return available()?.openAccount&&window.GoldyAccount?.available?()=>available().openAccount():null},
 get theme(){return available()?.openTheme?()=>available().openTheme():null},
 get language(){return available()?.chooseLanguage?()=>available().chooseLanguage():null},
 get share(){return document.getElementById('goldy-header-share')?()=>document.getElementById('goldy-header-share')?.click():null},
 get install(){return available()?.openGuide?()=>available().openGuide():null}};
-const instance=window.GoldyPersonalCenter.mount(host,{app:'website',lang,user,brand:()=>t('金耀系列应用','Goldy Apps'),actions});
+const instance=window.GoldyPersonalCenter.mount(host,{app:opt.app||'website',lang,user,brand:opt.brand||(()=>t('金耀系列应用','Goldy Apps')),actions});
 const apps=[
 ['英语','English','/english/','/english/goldy-icon-f065b48025-180.png'],
 ['云盘','Drive','/drive/','/drive/goldy-album-icon-27592f8be8-180.png'],
@@ -70,4 +70,8 @@ document.addEventListener('goldy:chrome-ready',ready);
 for(const event of ['goldy:languagechange','goldy:account-settled','pageshow'])window.addEventListener(event,ready);
 new MutationObserver(()=>{if(lastLanguage!==lang())refresh()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.GoldyChromeReady?.then?.(ready,refresh);ready();
+return {refresh:ready,open:next=>instance.open(next)};
+}
+window.GoldyWebsiteProfile={mount:mountWebsiteProfile};
+const host=document.getElementById('website-profile');if(host)mountWebsiteProfile(host);
 })();
