@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261215-shared-cards",
+  "revision": "20261217-1129",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -15,7 +15,8 @@
     "1410 supersedes Marketing geometry with current Drive runtime as requested; English source updated, physical device checks pending.",
     "English nav45 user-approved top/bottom design supersedes prior transparent header/Drive geometry. GA-HEADER and GA-NAV support approved current follow mode; immutable source and release retained; cross-app runtime/device checks pending.",
     "User final policy applies live shared references to all modules, not only chrome. This registry update changes policy/metadata, not remaining legacy runtime paths or app deployments.",
-    "GA-HOME-CARDS registered: actual shared English cards consumed by English and Memory; source integration committed, device/Pages verification pending."
+    "GA-HOME-CARDS registered: actual shared English cards consumed by English and Memory; source integration committed, device/Pages verification pending.",
+    "GA-ME sole owner is Goldy Apps website per user-approved common rules; one-time source migration, not an English runtime reference."
   ],
   "modules": [
     {
@@ -352,6 +353,34 @@
       "backupUsage": "recovery-only",
       "followStatus": "English and Memory source connected; Pages/device validation pending",
       "exception": "Only for apps with equivalent shared angel-home cards"
+    },
+    {
+      "id": "GA-ME",
+      "name": "统一个人中心（含隐私与数据安全）",
+      "depends": [
+        "GA-ACCOUNT",
+        "GA-HEADER"
+      ],
+      "owner": "goldy-apps/goldy-apps.github.io",
+      "source": "goldy-apps/english@2ad44ef9fe74e41650ec7f68ab8968a0a7908c6f (one-time migration provenance only)",
+      "manifest": "/common-code/profile/current/manifest.json",
+      "runtime": [
+        "/common-code/profile/current/goldy-personal-center.css",
+        "/common-code/profile/current/goldy-personal-center.js"
+      ],
+      "status": "candidate",
+      "checks": [
+        "官网个人中心完整菜单及双语",
+        "原真实账号/主题/语言/分享/安装回调",
+        "隐私规则与七天临时备份待实现状态",
+        "偏好与账号/应用隔离",
+        "缓存范围安全",
+        "官网实际显示及真机验收"
+      ],
+      "exception": "English and other existing consumers unchanged until separately authorized",
+      "requiredUpdateMode": "follow-approved-current",
+      "backupUsage": "recovery-only",
+      "followStatus": "website first migration; runtime acceptance pending"
     }
   ],
   "primaryTemplateOwner": "goldy-apps/english",
