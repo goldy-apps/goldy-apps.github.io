@@ -3,7 +3,7 @@
 整理日期：2026-12-16（保留用户最新定稿；旧版本仅见 Git 历史）。适用所有现有及未来 App、开发对话及 Work 工作组。**【重要】为强制红线。** 专项要求优先于通用默认值，但不得扩大授权。规则仅在对应章节维护，不重复另立通用本。
 
 **【重要·篇幅管理】** 每次更新规则优先合并、精简、去重，保留有效要求；更新后汇报全文约多少字符、本次写入约多少字符及净增减，统一按含标点、链接的文档字符数估算。篇幅统计只在首页覆盖更新，不累积历史记录。
-篇幅：全文约 11020 字符；本次写入规则约 244 字符。
+篇幅：全文约 11291 字符；本次写入规则约 268 字符。
 
 ## 01｜【重要·引用必读】引用母版时强制执行（不得跳步）
 
@@ -29,6 +29,7 @@
 | 上述公共组件现有统一入口 | [goldy-loader.js](https://goldy-apps.github.io/english/shared/chrome/current/goldy-loader.js)，[运行依赖清单](https://goldy-apps.github.io/english/shared/chrome/current/manifest.json)，[接入说明](https://github.com/goldy-apps/english/blob/main/shared/chrome/current/INTEGRATION.md) |
 | GA-HOME-CARDS / GA-ANGEL-SPEECH | 魔法英语实际小天使首页；[共享功能卡片入口](https://goldy-apps.github.io/english/shared/home/current/goldy-home-cards.js)，云朵核对实际页面资源 |
 | GA-TIME | 已确认营销实际时间组件；[魔法营销](https://goldy-apps.github.io/marketing/)，核对其正式运行资源 |
+| GA-ME（个人中心，含隐私与数据安全） | 【重要】唯一母版归属 [Goldy Apps 官网「我的」](https://goldy-apps.github.io/me/)（[源码](https://github.com/goldy-apps/goldy-apps.github.io/blob/main/me/index.html)）；所有 App 后续直接引用官网已验收公共组件，不再以魔法英语个人中心为母版。保留各 App 独立业务、账号及数据；官网共享入口未验收前不得冒称接入或传播旧英语候选。其他模块母版归属不变。 |
 | 其他模块 | 先查[模块清单](common-code/integration/module-registry.json)与[英语模板归属](https://github.com/goldy-apps/english/blob/main/shared/TEMPLATE-REGISTRY.md)，再核对对应已验收母版实际页面；旧索引不优先于本规则 |
 
 - 接入顺序与母版差异处理统一执行第01章强制清单，不另立重复规则。
