@@ -10,4 +10,11 @@ if(frame){const status=document.getElementById('website-home-status'),scene=docu
 const account=document.getElementById('website-account'),status=document.getElementById('website-account-status');
 if(account){const ready=()=>{const enabled=!!window.GoldyOnboarding?.openAccount&&!!window.GoldyAccount?.available;account.disabled=!enabled;status.textContent=enabled?'Goldy Account':'统一账号暂不可用 / Goldy Account unavailable'};account.onclick=()=>window.GoldyOnboarding?.openAccount?.();document.addEventListener('goldy:chrome-ready',ready);window.addEventListener('pageshow',ready);setTimeout(ready,10000)}
 apply(localStorage.getItem(key)||'zh');
+// Website-owned public resource cache. Never replace an existing unrelated root worker.
+if('serviceWorker' in navigator&&window.isSecureContext){
+ const announce=()=>window.dispatchEvent(new Event('goldy:website-cache-ready'));
+ const register=async()=>{try{const existing=await navigator.serviceWorker.getRegistration('/');const worker=existing&&(existing.active||existing.waiting||existing.installing);if(worker&&new URL(worker.scriptURL).pathname!=='/goldy-website-cache-sw.js')return;const reg=await navigator.serviceWorker.register('/goldy-website-cache-sw.js',{scope:'/',updateViaCache:'none'});const watch=w=>{if(!w)return;if(w.state==='activated')announce();else w.addEventListener('statechange',()=>{if(w.state==='activated')announce()})};watch(reg.active);watch(reg.installing);watch(reg.waiting);reg.addEventListener('updatefound',()=>watch(reg.installing));navigator.serviceWorker.ready.then(announce,()=>{});}catch(e){console.warn('[Goldy website cache]',e)}};
+ void register();
+}
+
 })();
