@@ -54,8 +54,8 @@ html:lang(en) #app .goldy-privacy [data-policy-lang=en]{display:block}
 #app .website-home-series{max-width:720px;margin:12px auto;padding:0 12px}#website-home-scene[data-ready]~#website-series .website-series-fallback{display:none}#app .website-home-series .website-descriptions{padding:12px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;background:var(--goldy-page-bg,#fffdf8)}
 #app .goldy-privacy .policy-section h3{font-size:1rem;margin:16px 0 6px;color:inherit}#app .website-legal-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 8px;font-size:.85rem}#app .website-legal-links a{color:inherit}#app .goldy-privacy .policy-heading h1{font-size:clamp(1.5rem,5vw,1.8rem)}
 
-/* 20261218-1409: user-requested website-home-only layout preview.
+/* 20261218-1413: website-home-only layout preview; title top-left aligned.
    Preserve shared dimensions, theme, logo, button actions and language grid. */
-body[data-website-home][data-goldy-common-shell] > header #goldy-onboarding.goldy-header-controls .goldy-header-brand{grid-column:2/4!important;grid-row:1!important}
+body[data-website-home][data-goldy-common-shell] > header #goldy-onboarding.goldy-header-controls .goldy-header-brand{grid-column:2/4!important;grid-row:1!important;align-self:start!important;justify-self:stretch!important;text-align:left!important}
 body[data-website-home][data-goldy-common-shell] > header #goldy-onboarding.goldy-header-controls .goldy-header-icons{grid-column:2!important;grid-row:2!important;width:min(126px,100%)!important;justify-self:start!important}
 @media(max-width:350px){body[data-website-home][data-goldy-common-shell] > header #goldy-onboarding.goldy-header-controls .goldy-header-icons{width:min(92px,100%)!important}}
