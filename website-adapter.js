@@ -6,7 +6,36 @@ window.GoldySharedHomeMenu={rows,lowerRows:rows,icons:Object.fromEntries(Object.
 function send(lang){if(frame)frame.contentWindow?.postMessage({type:'goldy-shared-home-language',lang},location.origin)}
 function apply(lang){if(!['zh','en'].includes(lang))return;const target=lang==='zh'?'zh-CN':'en';if(document.documentElement.lang!==target)document.documentElement.lang=target;document.querySelectorAll('[data-zh][data-en]').forEach(el=>{const value=el.dataset[lang];if(el.textContent!==value)el.textContent=value});send(lang);return true}
 window.GoldyOnboardingAdapter={set:apply,restore:apply,afterRender:apply,openSettings(){window.GoldyOnboarding?.openTheme?.()}};
-if(frame){const status=document.getElementById('website-home-status'),scene=document.getElementById('website-home-scene');let timer,lastScene='',lastPalette='',lastHeight=0;const fail=()=>{scene.dataset.failed='1';delete scene.dataset.ready;status.hidden=false;status.textContent='共享首页暂未加载 / Shared homepage unavailable';clearTimeout(timer)};window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='goldy-shared-home-ready'){delete scene.dataset.failed;scene.dataset.ready='1';clearTimeout(timer);status.hidden=true;send(localStorage.getItem(key)||'zh');return}if(d?.type==='goldy-shared-home-error'){fail();return}if(d?.type==='goldy-shared-home-scene'&&typeof d.image==='string'&&/^\/english\/v39-scene-[a-z-]+\.webp$/.test(d.image)){if(lastScene!==d.image){lastScene=d.image;document.body.style.setProperty('--website-scene-image',"url('"+d.image+"')");document.body.dataset.websiteSceneReady='1'}if(d.palette){const stamp=JSON.stringify(d.palette);if(stamp!==lastPalette&&window.GoldyOnboarding?.setTheme){lastPalette=stamp;window.GoldyOnboarding.setTheme(d.palette)}}}if(d?.type==='goldy-shared-home-size'&&Number.isFinite(d.height)&&d.height>0&&d.height<10000){const height=Math.ceil(d.height);if(height!==lastHeight){lastHeight=height;frame.style.height=height+'px'}}});frame.src='/english/shared-home.html?app=website&v=20261217-2246';timer=setTimeout(fail,15000);}
+
+/* Website-only connection to the current canonical English home. No stored data reset. */
+if(frame){
+ const status=document.getElementById('website-home-status'),scene=document.getElementById('website-home-scene');
+ let timer=0,lastScene='',lastPalette='',pendingPalette='',lastHeight=0,ready=false;
+ const lang=()=>localStorage.getItem(key)==='en'?'en':'zh';
+ function syncPalette(){const api=window.GoldyOnboarding;if(!pendingPalette||pendingPalette===lastPalette||typeof api?.setTheme!=='function')return;api.setTheme(pendingPalette);lastPalette=pendingPalette}
+ function request(){if(!ready)return;send(lang());frame.contentWindow?.postMessage({type:'goldy-shared-home-request'},location.origin);syncPalette()}
+ function fail(){ready=false;scene.dataset.failed='1';delete scene.dataset.ready;status.hidden=false;status.textContent='共享首页暂未加载 / Shared homepage unavailable';clearTimeout(timer)}
+ function timeout(){if(ready)return;/* A slow source is not a failed source; keep the frame mounted to permit late geometry. */status.hidden=false}
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
+  const d=e.data;if(!d||typeof d!=='object')return;
+  if(d.type==='goldy-shared-home-ready'){ready=true;delete scene.dataset.failed;scene.dataset.ready='1';clearTimeout(timer);status.hidden=true;request();return}
+  if(d.type==='goldy-shared-home-error'){fail();return}
+  if(d.type==='goldy-shared-home-scene'){
+   if(typeof d.image==='string'&&/^\/english\/v39-scene-[a-z-]+\.webp$/.test(d.image)&&lastScene!==d.image){lastScene=d.image;document.body.style.setProperty('--website-scene-image',"url('"+d.image+"')");document.body.dataset.websiteSceneReady='1'}
+   if(typeof d.palette==='string'&&d.palette){pendingPalette=d.palette;syncPalette()}
+  }
+  if(d.type==='goldy-shared-home-size'&&Number.isFinite(d.height)&&d.height>0&&d.height<10000){const height=Math.ceil(d.height);if(height!==lastHeight){lastHeight=height;frame.style.height=height+'px'}}
+ });
+ document.addEventListener('goldy:chrome-ready',()=>{syncPalette();request()});
+ window.addEventListener('pageshow',()=>{if(ready)request()});
+ frame.addEventListener('load',()=>{if(ready)request()});
+ // Reset only the host's transient connection state; never delete preferences or caches belonging to other apps.
+ delete scene.dataset.ready;delete scene.dataset.failed;delete document.body.dataset.websiteSceneReady;document.body.style.removeProperty('--website-scene-image');frame.style.removeProperty('height');status.hidden=false;
+ frame.src='/english/shared-home.html?app=website&v=20261218-1416';
+ timer=setTimeout(timeout,15000);
+}
+
 const account=document.getElementById('website-account'),status=document.getElementById('website-account-status');
 if(account){const ready=()=>{const enabled=!!window.GoldyOnboarding?.openAccount&&!!window.GoldyAccount?.available;account.disabled=!enabled;status.textContent=enabled?'Goldy Account':'统一账号暂不可用 / Goldy Account unavailable'};account.onclick=()=>window.GoldyOnboarding?.openAccount?.();document.addEventListener('goldy:chrome-ready',ready);window.addEventListener('pageshow',ready);setTimeout(ready,10000)}
 apply(localStorage.getItem(key)||'zh');
