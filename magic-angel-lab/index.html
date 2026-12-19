@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>金耀魔法形象 · 天使动作测试</title>
+  <link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="lab-header">
+      <div>
+        <p class="eyebrow">GOLDY MAGIC CHARACTER LAB</p>
+        <h1>金耀魔法形象</h1>
+        <p class="subtitle">单套素材 · 轻微侧转技术测试</p>
+      </div>
+      <span class="status">独立测试</span>
+    </header>
+
+    <section class="preview-card" aria-label="天使动作预览">
+      <div class="stage">
+        <canvas id="angel-canvas" width="624" height="760" aria-label="天使动作预览"></canvas>
+        <p id="loading" class="loading">正在加载测试素材…</p>
+      </div>
+      <div class="readout">
+        <span>当前侧转</span>
+        <strong id="angle-value">0°</strong>
+      </div>
+      <input id="angle" type="range" min="0" max="30" step="1" value="0" aria-label="侧转角度">
+      <div class="quick-actions" aria-label="快速角度">
+        <button type="button" data-angle="0">正面</button>
+        <button type="button" data-angle="10">10°</button>
+        <button type="button" data-angle="20">20°</button>
+        <button type="button" data-angle="30">30°</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="float-toggle" type="button" aria-pressed="true">上下浮动：开</button>
+      <button id="blink-toggle" type="button" aria-pressed="true">眨眼测试：开</button>
+      <p>本页只使用一张正面头像和一套正面服装；没有加载闭眼图、第二动作图或侧身图。</p>
+    </section>
+
+    <section class="notes">
+      <h2>本次测试范围</h2>
+      <ul>
+        <li>正面基础人物：官网独立复制的 Cal 单套素材。</li>
+        <li>动作：程序浮动、程序眨眼、0°–30°轻微侧转。</li>
+        <li>不改变魔法英语原版，也不接入官网正式首页。</li>
+      </ul>
+    </section>
+  </main>
+  <script src="./lab.js"></script>
+</body>
+</html>
