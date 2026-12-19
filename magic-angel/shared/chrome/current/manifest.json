@@ -1,0 +1,292 @@
+{
+  "owner": "goldy-apps/english",
+  "version": "20261215-2231",
+  "approvedVisualSource": "goldy-apps/english@be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+  "status": "English notification click opens the real APP homepage directly; no secondary confirmation. Automatic browser-entry wake preserved.",
+  "fixed": {
+    "headerCSS": "/english/shared/chrome/20261215-2231/goldy-header.css",
+    "navCSS": "/english/shared/chrome/20261215-2231/goldy-nav.css",
+    "headerJS": "/english/shared/chrome/20261215-2231/goldy-header.js",
+    "navSpaceJS": "/english/shared/chrome/20261215-nav45/goldy-nav-space.js"
+  },
+  "live": {
+    "headerCSS": "/english/shared/chrome/current/goldy-header.css",
+    "navCSS": "/english/shared/chrome/current/goldy-nav.css",
+    "headerJS": "/english/shared/chrome/current/goldy-header.js",
+    "navSpaceJS": "/english/shared/chrome/current/goldy-nav-space.js",
+    "loader": "/english/shared/chrome/current/goldy-loader.js"
+  },
+  "dependencies": {
+    "styles": [
+      "/english/shared/onboarding/20261215-1324/goldy-header.css",
+      "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
+      "/english/shared/onboarding/20261215-1324/goldy-account.css",
+      "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
+      "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css"
+    ],
+    "scripts": [
+      "/english/shared/chrome/current/goldy-account.js",
+      "/english/shared/onboarding/20261215-1324/goldy-language-hint.js",
+      "/common-code/header-time-navigation/goldy-header-time-navigation.js"
+    ],
+    "onboardingManifest": "/english/shared/onboarding/20261215-1332/manifest.json",
+    "runtimeImports": [
+      "/english/shared/onboarding/20261215-1332/firebase-config.js",
+      "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
+      "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
+    ],
+    "clonedHeaderRepair": {
+      "css": "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+      "js": "/common-code/header-time-navigation/goldy-header-time-navigation.js",
+      "sourceRepo": "goldy-apps/goldy-apps.github.io",
+      "cssBlob": "d53497802943309ba692b20637c60f5a199a361c",
+      "jsBlob": "eb24b43cf8b67a8f27c7f3a7866b703e8917ffb2",
+      "verifiedEquivalentPinnedJS": "https://cdn.jsdelivr.net/gh/goldy-apps/goldy-apps.github.io@2e407e92c0544d1f5a156a7b47bc7c637c92f938/common-code/header-time-navigation/goldy-header-time-navigation.js",
+      "purpose": "First-use and install guide cloned header grid, brand fitting, icon separation; required even for apps without GA-TIME UI. Do not load both JS URLs."
+    }
+  },
+  "sourceFiles": [
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "v6418-ui.css",
+      "blob": "a95f39d215c9e2a4dce9e1dee4134361f54ace7f"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "goldy-english-header-surface.css",
+      "blob": "f07d9c9d2fe4942fb5a9d859e049590d4d7dbb51"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/navigation/20261215-1410/goldy-nav.css",
+      "blob": "da03507b05da5c8e8a89e9151c5f793c6eb49b5f"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "shared/onboarding/20261215-1443/goldy-header.js",
+      "blob": "6028b56c0eae97187b944207301167c3e70f85e8"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "index.html",
+      "blob": "5afe12e82355fe3e36da732394233be02940dc45"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "legacy-home.html",
+      "blob": "751eefeddb9763f2bf622aa171d041c5e6d189df"
+    },
+    {
+      "repo": "goldy-apps/english",
+      "commit": "be5da6a6f504dc4f276ab7c66698c86ec7b6d3bd",
+      "path": "v6418-ui.js",
+      "blob": "6daf07a465c8e44784dabee5f34180680d841e84"
+    },
+    {
+      "repo": "goldy-apps/goldy-apps.github.io",
+      "commit": "818d41a11cbb413a623ee0af8c7def8450f0907b",
+      "path": "common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+      "blob": "d53497802943309ba692b20637c60f5a199a361c"
+    }
+  ],
+  "parameters": {
+    "body": [
+      "data-goldy-common-shell",
+      "data-goldy-chrome-follow",
+      "data-title-zh",
+      "data-title-en"
+    ],
+    "headerAnchor": "[data-goldy-header-anchor]",
+    "navigation": "[data-goldy-main-nav] with original direct a/button items, existing svg/icons and labels; active aria-current=page",
+    "theme": "--goldy-shell-theme-light (solid app light theme color); otherwise --goldy-light / --ga-soft / --ga-white; own theme ink/edge",
+    "header": "use existing onboarding parameters and real app adapter; app-specific brand, logo, language, share URL, account/settings callback, version, content root and modal targets",
+    "spacing": "consume --goldy-nav-space in actual scroller; preserve original route and native browser behavior",
+    "headerScript": [
+      "data-app",
+      "data-brand",
+      "data-brand-zh / body[data-title-zh]",
+      "data-logo",
+      "data-install-logo",
+      "data-install-name",
+      "data-url",
+      "data-theme",
+      "data-default-theme",
+      "data-theme-key",
+      "data-guide-done-key",
+      "data-language-key",
+      "data-content-root",
+      "data-modal-targets",
+      "data-version",
+      "data-local-notice-zh",
+      "data-local-notice-en",
+      "data-account-mode (local or enabled; required on loader)",
+      "data-install-name-zh / data-install-name-en",
+      "data-manifest-zh / data-manifest-en"
+    ],
+    "initialDocumentMetadata": {
+      "required": true,
+      "source": "goldy-brand-registry.js (canonical app-specific bilingual identities)",
+      "htmlLang": "zh-CN",
+      "documentTitle": "desktop.en",
+      "appleMobileWebAppTitle": "desktop.en",
+      "applicationName": "desktop.en",
+      "ogTitle": "brand.en",
+      "manifestHref": "manifest.en",
+      "runtimeLocale": "After the user selects or restores a confirmed language, existing shared header syncInstallName updates document language, titles and manifest using that language; keep both locale files and existing app identity."
+    }
+  },
+  "geometry": {
+    "navHeight": 50,
+    "bottomPadding": 5,
+    "icon": 23,
+    "text": 12,
+    "lineHeight": 1.45,
+    "gap": 2,
+    "touchHeight": 44,
+    "maxWidth": 780,
+    "sideInset": "clamp(12px,5vw,39px), horizontal safe area max",
+    "backgroundTransparency": 0.3,
+    "headerBackgroundTransparency": 0.3,
+    "headerFeatherTrialPx": 12
+  },
+  "policy": "Use live paths for approved shared chrome follow mode. Fixed source archives immutable. Edit approved shared release once, switch current pointers together, refresh after Pages deploy; pinned older consumers do not automatically update. No other app automatically migrated. The complete integration recipe is authoritative for new and migrating consumers; previous consumers are not automatically rewritten. New consumers use the single live.loader; old consumers must migrate once. No per-app edits for subsequent shared dependency changes within this contract.",
+  "compatibility": "Shared header supports optional adapter.themePalette per-app color overrides and GoldyOnboarding.setTheme(id) for app scene callbacks; English default unchanged.",
+  "dependencyRevision": "20261217-2329",
+  "integration": {
+    "authoritative": true,
+    "documentation": "/english/shared/chrome/current/INTEGRATION.md",
+    "stylesInOrder": [
+      "/english/shared/onboarding/20261215-1324/goldy-header.css",
+      "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
+      "/english/shared/onboarding/20261215-1324/goldy-account.css",
+      "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
+      "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+      "/english/shared/chrome/current/goldy-header.css",
+      "/english/shared/chrome/current/goldy-nav.css"
+    ],
+    "deferredScriptsInOrder": [
+      {
+        "role": "app-adapter",
+        "path": null,
+        "required": true
+      },
+      {
+        "role": "shared-account",
+        "path": "/english/shared/chrome/current/goldy-account.js",
+        "requiredWhen": "Account/registration/first-guide account section enabled; do not silently enable previously disabled account features."
+      },
+      {
+        "role": "brand-registry",
+        "path": "/english/shared/chrome/current/goldy-brand-registry.js",
+        "required": true
+      },
+      {
+        "role": "shared-header",
+        "path": "/english/shared/chrome/current/goldy-header.js",
+        "required": true,
+        "attributesFrom": "parameters.headerScript"
+      },
+      {
+        "role": "first-language-hint",
+        "path": "/english/shared/onboarding/20261215-1324/goldy-language-hint.js",
+        "required": true
+      },
+      {
+        "role": "header-and-cloned-title-fit",
+        "path": "/common-code/header-time-navigation/goldy-header-time-navigation.js",
+        "required": true
+      },
+      {
+        "role": "main-navigation-spacing",
+        "path": "/english/shared/chrome/current/goldy-nav-space.js",
+        "requiredWhen": "Existing main navigation uses data-goldy-main-nav"
+      }
+    ],
+    "rules": [
+      "Use the full ordered recipe, not only live.headerCSS/live.headerJS/live.navCSS. Do not load the old standalone header or duplicate account/helper modules.",
+      "Use classic deferred scripts in order; header requires document.currentScript and its data attributes. Adapter must exist first. If account is disabled, use data-account-mode=local (shared header local-only guide variant); omitting the account dependency from the existing guide is not a valid implementation.",
+      "Existing app business CSS before common chrome; scoped compatibility overrides only when needed, not a private duplicate of shared components.",
+      "Keep each app's existing brand, logo, palette, language/storage keys, navigation, account policy and business data. No cloud upload or business sync is enabled by this recipe.",
+      "For CSP-enabled consumers, verify same-origin assets plus SDK imports and auth endpoints; never loosen policy indiscriminately.",
+      "Offline shell cache must include all same-origin transitive CSS/JS/config dependencies, including @import targets. Do not cache authentication requests or credentials. Handle live asset version updates and keep prior working shell until replacement succeeds.",
+      "Use --goldy-nav-height and measured --goldy-nav-space, never override shared height; adjacent matching surfaces consume --goldy-shell-surface. Localized install requires both approved names and both manifest paths with unchanged app identity.",
+      "GA-MASTER-PROTECT: Verify the approved master in actual comparable runtime first; then inspect consumer paths, versions, dependencies, order, parameters, adapters, cache and CSS/DOM leakage. A consumer-only failure or a theoretical code risk is not evidence of a master defect. If the master works, fix only the consumer; if only the rule is deficient, update only documentation. Do not modify a working master or unrelated apps. Master changes require isolated reproduction or verifiable root-cause evidence excluding consumer interference, documented impact, regression and rollback, and the existing approval/release process. Scope business CSS to business containers; no global element rules may alter shared component internals.",
+      "GA-INSTALL locale candidate: full localized brand (data-brand/data-brand-zh) in document.title and og:title; approved localized desktop name in Apple/application-name, manifest name/short_name and install confirmation. Native share and installation UI may choose different sources or cached HTML; verify separately. No identity or data changes.",
+      "GA-NAV: current/goldy-nav.css is the actual canonical runtime stylesheet, not an import wrapper. English v6418-ui.css references only this shared navigation; do not load the 65px legacy runtime. fixed.navCSS is historical provenance, not a dependency.",
+      "GA-FIRST app-first candidate: language, Open APP, No APP? Sign up (expand original account UI). Preserve settings theme picker, account modes, email verification and install guide. Restore existing Firebase session only within its accessible storage; do not transfer credentials or assume iOS PWA capture. Never claim a launch or business-data synchronization from a link.",
+      "GA-INSTALL daily automatic guide 20261217-2329: English, Ledger, Drive, Destiny, Period, Marketing and Memory share one same-origin browser-local calendar-day record; migrate today's legacy per-app records, preserve manual guide and first-use language/account flows, suppress automatic display in standalone/fullscreen, and never alter business data. Other apps retain their existing independent policy. Shared browser storage is not cloud account synchronization; separate browsers/devices are not guaranteed to share the record.",
+      "GA-TIME early business initialization: if a consumer needs GoldyTime before its adapter, preload the exact canonical header-and-cloned-title-fit script once with data-goldy-preloaded; the loader reuses it only when GoldyTime exists. Existing account identity may be explicitly provided by the app adapter through accountIdentity to preserve its Firebase app name and web registration; default identity is unchanged.",
+      "GA-FIRST English notification launch: verified Goldy Account session locates the latest authorized desktop subscription. No manual pairing. Existing permission can be restored on opening the desktop app. An anonymous separate browser cannot identify a private target; no false notification delivery claim. Device storage uses expiring registry; notification is only an open request, not a login credential.",
+      "GA-FIRST English local-first launch: user-activated in-scope link attempts installed APP routing; only actual standalone context may send its local notification, using granted permission or an explicit authorization click. Local send never depends on account or server. Browser fallback may use the existing verified account remote subscription; lack of notification is not evidence that APP is uninstalled. Preserve entry row and all other applications.",
+      "GA-FIRST English browser entry launch 20261217-1643: independently of the daily install guide, each visible browser document entry attempts an account-linked remote open request once. Existing verified session and authorized device are required; no user gesture, login form, permission prompt, popup or pairing code is introduced. Same-tab entries within eight seconds are deduplicated; standalone APP entry does not self-notify. Preserve existing local notification/manual fallback and all other applications.",
+      "GA-FIRST English 20261217-1651: installation step one Previous returns to the entry guide in browser mode, including daily automatic installation guide. Confirmation view centers in the viewport, uses the saved APP theme and equal side-by-side Cancel/Confirm buttons. Cancel goes back in current history, falling back to APP home when history is absent. Preserve automatic launch 1643 and notification sender/worker unchanged.",
+      "GA-FIRST English 20261217-1709: tapping the system notification opens the actual APP homepage immediately, without a secondary confirmation dialog. Consume the notification landing marker to avoid duplicate wake; accept the legacy confirmation marker for cached links. Preserve automatic browser-entry wake, daily guide and Previous behavior, account/session and notification worker.",
+      "GA-BRAND: canonical bilingual app identities from goldy-brand-registry.js; full brand for share/notification, localized desktop name for manifest; preserve existing install identity and app-local language key. Never route by text or use another app's notification subscription.",
+      "GA-INSTALL initial metadata (20261218): all Goldy Apps and the website must declare html lang=zh-CN, initial document.title/Apple title/application-name=approved desktop.en, og:title=brand.en, and the English manifest as the single initial href. Keep both localized manifests and shared runtime selection; do not choose initial names from OS language or alter app identity, logos, account or business data. Initial metadata and runtime localized metadata are separate stages; each field has one effective value at a time."
+    ],
+    "cacheSameOriginPaths": [
+      "/english/shared/chrome/current/goldy-loader.js",
+      "/english/shared/chrome/current/manifest.json",
+      "/english/shared/onboarding/20261215-1324/goldy-header.css",
+      "/english/shared/onboarding/20261215-1324/goldy-first-guide.css",
+      "/english/shared/onboarding/20261215-1324/goldy-account.css",
+      "/english/shared/onboarding/20261215-1324/goldy-share-menu.css",
+      "/common-code/backup/GA-HEADER/20261215-1217/goldy-header-time-navigation.css",
+      "/english/shared/chrome/current/goldy-header.css",
+      "/english/shared/chrome/current/goldy-nav.css",
+      "/english/shared/chrome/current/goldy-nav-space.js",
+      "/english/shared/chrome/current/goldy-header.js",
+      "/english/shared/chrome/current/goldy-account.js",
+      "/english/shared/onboarding/20261215-1324/goldy-language-hint.js",
+      "/common-code/header-time-navigation/goldy-header-time-navigation.js",
+      "/english/shared/onboarding/20261215-1332/firebase-config.js",
+      "/english/shared/chrome/20261215-2231/goldy-header.css",
+      "/english/shared/chrome/current/goldy-brand-registry.js"
+    ],
+    "preflight": [
+      "Validate all required same-origin paths exist, load with correct MIME types, and appear once in required order.",
+      "Validate cloned-header logo/title/icons in separate grid cells; fit both languages on 320/375/390/430 CSS px.",
+      "Test first-use language selection, hint, theme, skip, installation guide, share, account form when enabled; test existing users and navigation/scroll.",
+      "Check CSP console, offline shell and service worker upgrade; verify actual Firebase flow only if already enabled.",
+      "Source verification does not establish actual Pages deployment or real-device pass.",
+      "GA-MASTER-PROTECT acceptance: record master and consumer revisions, compare actual rendered and functional behavior at matched viewport, language and theme; verify style isolation, all controls visible and operable (including skip login), first guide, login, register, reset, settings, share and install as applicable. Check 320/375/390/430 CSS px, both languages, existing data, and changed-file scope. Report untested runtime/device cases; never infer master failure or declare synchronization from source checks alone."
+    ],
+    "entry": {
+      "path": "/english/shared/chrome/current/goldy-loader.js",
+      "manifest": "/english/shared/chrome/current/manifest.json",
+      "accountModes": [
+        "local",
+        "enabled"
+      ],
+      "attributes": "Pass the existing header data attributes on the loader script; data-account-mode is mandatory. Load app adapter first. No other shared scripts or styles in consumer HTML.",
+      "cssPlacement": "Optional data-goldy-local-css on first app-specific override stylesheet; ordered shared styles are inserted before it.",
+      "refresh": "Manifest fetched with no-cache on each page load; revision query on shared assets; publish dependency changes with a new dependencyRevision.",
+      "offline": "Consumer service worker must network-first cache public shared static assets and manifest, not authentication requests. Exact URL fallback only. First online visit required."
+    }
+  },
+  "security": {
+    "accountMode": "Explicit local mode does not load Firebase account scripts, does not show account form or auto-open login. Enabled mode only for previously approved accounts. Legacy direct consumers retain previous behavior.",
+    "cspReview": {
+      "scriptSrc": [
+        "'self'",
+        "https://www.gstatic.com"
+      ],
+      "connectSrc": [
+        "'self'",
+        "https://identitytoolkit.googleapis.com",
+        "https://securetoken.googleapis.com",
+        "https://www.googleapis.com"
+      ],
+      "frameSrc": [
+        "https://goldy-apps-account.firebaseapp.com"
+      ],
+      "note": "Review actual SDK requests and existing app policy; these are relevant origins, not a complete copy-and-paste CSP. Retain required existing directives; do not permit arbitrary domains or unsafe-eval. No auth requests should be cached."
+    }
+  }
+}

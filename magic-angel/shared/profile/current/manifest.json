@@ -1,0 +1,35 @@
+{
+  "owner": "goldy-apps/english",
+  "version": "20261217-0642",
+  "status": "candidate; not yet approved as live master",
+  "styles": [
+    "/english/shared/profile/current/goldy-personal-center.css",
+    "/english/shared/profile/current/goldy-display-settings.css"
+  ],
+  "scripts": [
+    "/english/shared/profile/current/goldy-personal-center.js",
+    "/english/shared/profile/current/goldy-display-settings.js"
+  ],
+  "api": "GoldyPersonalCenter.mount(host,{app,lang,user,brand,officialStatus,actions})",
+  "cachePolicy": "Explicit disposable namespace goldy-disposable-<app>-*, GET same-origin requests under /<app>/. No IndexedDB, shared cache, service worker, native HTTP cache or existing business data deletion.",
+  "integration": "Load both files once; mount on app-owned Me host. Actual callbacks only. No automatic migration.",
+  "displaySettings": {
+    "api": "GoldyDisplaySettings.mount({app,lang,brand,isHome,actions,applySize})",
+    "shortcutDefaults": [
+      "share",
+      "account"
+    ],
+    "fixed": [
+      "settings",
+      "zh",
+      "en"
+    ],
+    "font": {
+      "min": 80,
+      "max": 150,
+      "step": 10,
+      "default": 100
+    },
+    "scope": "Existing home card grid, shared personal center, settings, root relative typography; remaining fixed-pixel page layouts require explicit responsive integration and tests."
+  }
+}
