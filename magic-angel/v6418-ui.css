@@ -1,4 +1,3 @@
-@import url("/english/shared/chrome/current/goldy-nav.css?goldy-rev=20261216-nav50-single-master");
 /* One viewport-fixed bar, identical sizes and scene palette on every page. */
 :root{--goldy-edge:#d9a7e9;--goldy-deep:#8a61ac;--goldy-light:#fff5fb;}
 html body.goldy-unified #home-stage .bottom-nav,html body.goldy-unified #v62-game-nav,html body.goldy-unified .me-bottom-nav,html body.goldy-unified>.wm-fixed-nav{display:none!important;pointer-events:none!important}
