@@ -1,9 +1,0 @@
-@import url("/english/shared/chrome/20261215-2231/goldy-header.css");
-
-/* GA-FIRST: replace first-use theme selection with app-first entry; settings unchanged. */
-#goldy-coachmark #goldy-language-choice .mkt-app-entry{display:flex;flex-direction:column;gap:10px;padding:8px 0}
-#goldy-coachmark #goldy-language-choice .mkt-app-open{display:flex;align-items:center;justify-content:center;min-height:40px;text-decoration:none;box-sizing:border-box;color:var(--gh-ink);cursor:pointer}
-#goldy-coachmark #goldy-language-choice .mkt-app-secondary{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--gh-border);background:#fff;color:var(--gh-ink);border-radius:8px;font-size:14px;padding:5px 8px;margin:0;box-shadow:none}
-#goldy-coachmark #goldy-language-choice .mkt-app-hint{font-size:12px;line-height:1.4;color:#818b85;margin:0}
-#goldy-coachmark #goldy-language-choice .mkt-app-hint[hidden]{display:none}
-#goldy-coachmark #goldy-language-choice .mkt-app-entry button:disabled{opacity:.5;cursor:default}
