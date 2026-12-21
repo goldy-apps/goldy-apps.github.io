@@ -7,7 +7,8 @@ function apply(lang){if(!['zh','en'].includes(lang))return;const target=lang==='
 window.GoldyOnboardingAdapter={set:apply,restore:apply,afterRender:apply,openSettings(){window.GoldyOnboarding?.openTheme?.()}};
 const account=document.getElementById('website-account'),status=document.getElementById('website-account-status');
 if(account){const ready=()=>{const enabled=!!window.GoldyOnboarding?.openAccount&&!!window.GoldyAccount?.available;account.disabled=!enabled;status.textContent=enabled?'Goldy Account':'统一账号暂不可用 / Goldy Account unavailable'};account.onclick=()=>window.GoldyOnboarding?.openAccount?.();document.addEventListener('goldy:chrome-ready',ready);window.addEventListener('pageshow',ready);setTimeout(ready,10000)}
-apply(localStorage.getItem(key)||'zh');
+const ipLang=location.pathname==='/ip/'?new URLSearchParams(location.search).get('lang'):null;
+apply(['zh','en'].includes(ipLang)?ipLang:(localStorage.getItem(key)||'zh'));
 // Website-owned public resource cache. Never replace an existing unrelated root worker.
 if('serviceWorker' in navigator&&window.isSecureContext){
  const announce=()=>window.dispatchEvent(new Event('goldy:website-cache-ready'));
