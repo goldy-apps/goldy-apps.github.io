@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "20261217-1129",
+  "revision": "20261222-1913",
   "scope": "all applicable approved modules; explicit scope exceptions only",
   "rules": "GOLDY-APPS-COMMON-RULES.md",
   "code": "GOLDY-APPS-COMMON-CODE.md",
@@ -381,6 +381,26 @@
       "requiredUpdateMode": "follow-approved-current",
       "backupUsage": "recovery-only",
       "followStatus": "website first migration; runtime acceptance pending"
+    },
+    {
+      "id": "GA-AUDIO",
+      "name": "统一后台锁屏朗读",
+      "depends": [
+        "existing WMMicrosoftVoice"
+      ],
+      "runtime": [
+        "/common-code/audio/releases/20261222-1936/ga-audio.js",
+        "/common-code/audio/releases/20261222-1936/ga-private-provider.js",
+        "/english/wm-microsoft-voice.js"
+      ],
+      "source": "goldy-apps/english@809fa170eb73f55c035fc95baf7c3f5f27f062cb",
+      "status": "release-build; production and device acceptance pending",
+      "checks": [
+        "iPhone Safari / PWA lock screen and background playback",
+        "private authenticated non-shared provider",
+        "actual existing service quota and CORS",
+        "single native media item and pause/resume"
+      ]
     }
   ],
   "primaryTemplateOwner": "goldy-apps/english",
