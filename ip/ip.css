@@ -16,3 +16,21 @@
 #goldy-ip a{color:inherit;text-decoration:underline}
 #goldy-ip [hidden]{display:none!important}
 #goldy-ip button:focus-visible,#goldy-ip a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Two rows only. Primary 5 slots; second 7 slots. Reference Mail reader: 51×44 px,
+   4px gap, 9px radius, 14px icon, 10px label. Width scales to the available viewport. */
+#goldy-ip #ip-navigation{display:grid;gap:6px;margin:8px 0 12px;min-width:0}
+#goldy-ip .ip-folder-rail{--ip-gap:4px;--ip-count:5;display:flex;gap:var(--ip-gap);align-items:center;min-width:0;max-width:100%;container-type:inline-size}
+#goldy-ip .ip-level-2{--ip-count:7}
+#goldy-ip .ip-folder-fixed{flex:0 0 calc((100% - (var(--ip-count) - 1)*var(--ip-gap))/var(--ip-count));min-width:0}
+#goldy-ip .ip-folder-scroll{flex:1;min-width:0;display:flex;gap:var(--ip-gap);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+#goldy-ip .ip-folder-scroll::-webkit-scrollbar{display:none}
+#goldy-ip .ip-folder{box-sizing:border-box;flex:0 0 calc((100% - (var(--ip-count) - 2)*var(--ip-gap))/(var(--ip-count) - 1));min-width:0;height:54px;min-height:54px;padding:4px 2px 3px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:1px solid var(--ga-edge,var(--gh-border,#d8c08a));border-radius:9px;background:#fff;color:var(--ga-ink,var(--gh-ink,#79521e));font-size:12px;line-height:1.1;margin:0;cursor:pointer}
+#goldy-ip .ip-folder-fixed .ip-folder{width:100%}
+#goldy-ip .ip-folder[aria-pressed=true]{background:var(--goldy-theme-base,var(--gh-selected,#edca76));color:var(--gh-ink,#79521e)}
+#goldy-ip .ip-folder svg{width:20px;height:20px;flex:none}
+#goldy-ip .ip-folder span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#goldy-ip .ip-level-2 .ip-folder{height:44px;min-height:44px;font-size:10px;gap:2px}
+#goldy-ip .ip-level-2 .ip-folder svg{width:14px;height:14px}
+#goldy-ip .ip-work-card{display:grid;text-align:left;gap:5px;width:100%;margin:8px 0;padding:12px;background:#fff;border:1px solid var(--ga-edge,var(--gh-border,#d8c08a));border-radius:12px;color:var(--gh-ink,#79521e);line-height:1.45;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#goldy-ip .ip-work-card strong{font-size:15px}#goldy-ip .ip-work-card span{font-size:13px}#goldy-ip .ip-work-card small{font-size:11px}
+#goldy-ip .ip-return{margin-bottom:6px;border:1px solid var(--ga-edge,var(--gh-border));background:var(--gh-soft,#fff7df);color:inherit;padding:7px 12px;border-radius:8px}
