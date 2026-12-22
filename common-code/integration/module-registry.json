@@ -400,7 +400,12 @@
         "private authenticated non-shared provider",
         "actual existing service quota and CORS",
         "single native media item and pause/resume"
-      ]
+      ],
+      "candidateRuntime": [
+        "/common-code/audio/releases/20261222-2012/ga-audio.js",
+        "/common-code/audio/releases/20261222-2012/ga-private-provider.js"
+      ],
+      "candidateNote": "2012 single existing audio library; English canonical public cache and encrypted local owner-scoped reuse; existing Worker and English unchanged; production/device acceptance pending"
     }
   ],
   "primaryTemplateOwner": "goldy-apps/english",
