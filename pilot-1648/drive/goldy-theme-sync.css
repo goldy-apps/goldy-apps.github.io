@@ -1,0 +1,12 @@
+/* Existing approved blue / purple palettes, pearl surfaces; no semantic recoloring. */
+body[data-goldy-header-app="drive"],body[data-goldy-header-app="destiny"]{--gold:var(--gh-ink);--line:var(--gh-border);--soft:var(--gh-soft);--paper:#fff;--ga-ink:var(--gh-ink);--ga-edge:var(--gh-border);--ga-white:linear-gradient(140deg,#fff,var(--gh-soft));--ga-card:radial-gradient(ellipse at 92% 0%,#fff 0%,transparent 45%),linear-gradient(140deg,#fff 0%,#fff 62%,var(--gh-soft));--ga-selected:radial-gradient(ellipse at 70% 5%,#fffffff0,transparent 44%),linear-gradient(135deg,var(--gh-soft),var(--gh-selected),#fff,var(--gh-soft));--ga-shadow:inset 0 1px 1px #fff,0 1px 3px #0000000c;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--gh-selected) 25%,white),transparent 50%),var(--gh-soft)!important}
+body[data-goldy-header-app="drive"] :is(.card,.tile,.empty,.albumCard),body[data-goldy-header-app="drive"] #modal,body[data-goldy-header-app="destiny"] #destiny-root .panel{background:var(--ga-card);border-color:var(--gh-border);box-shadow:var(--ga-shadow)}
+body[data-goldy-header-app="drive"] :is(.card,.tile,.empty,.albumCard) :is(h1,h2,b),body[data-goldy-header-app="drive"] main>h1,body[data-goldy-header-app="destiny"] #destiny-root :is(h1,h2){color:var(--gh-ink)}
+body[data-goldy-header-app="drive"] :is(main,#modal) button.primary,body[data-goldy-header-app="drive"] .seg .active,body[data-goldy-header-app="destiny"] #destiny-root :is(.primary,button[aria-selected=true],button[aria-pressed=true]):not(.palace):not(.years button){background:var(--ga-selected);color:var(--gh-ink);border-color:var(--gh-border);box-shadow:var(--ga-shadow)}
+body[data-goldy-header-app="drive"] .seg{background:var(--gh-soft)}
+body[data-goldy-header-app="drive"] #modal :is(input,textarea,select),body[data-goldy-header-app="destiny"] #destiny-root :is(input,select){border-color:var(--gh-border)}
+body[data-goldy-header-app="destiny"] #destiny-root .section{background:var(--gh-soft);color:var(--gh-ink)}
+/* Real system illustrations, the guide's pure-white window, chart elements and photo content are unchanged. */
+
+/* Follow the shared current theme's approved I-level page background; no independent decorative mask. */
+html body[data-goldy-header-app="drive"]{background:var(--goldy-page-bg,#FAFCFF)!important}

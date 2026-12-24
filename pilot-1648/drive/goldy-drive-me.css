@@ -1,0 +1,27 @@
+/* Personal centre only; shared header/nav/account/dialogs remain owned by their mother template. */
+#app .drive-me{color:var(--gh-ink,var(--gold))}
+#app .drive-me-list{background:#fff;border:1px solid var(--gh-border,var(--line));border-radius:16px;padding:0 12px;overflow:hidden}
+#app .drive-me .drive-me-row{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:9px 0;border:0;border-bottom:1px solid var(--gh-border,var(--line));border-radius:0;background:transparent;box-shadow:none;text-align:left;color:inherit;font-size:clamp(13px,3.7vw,16px);white-space:nowrap}
+#app .drive-me .drive-me-row:last-child{border-bottom:0}
+#app .drive-me .drive-me-row:disabled{opacity:.6;cursor:default}
+#app .drive-me-row svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#app .drive-me-row .drive-me-arrow{width:16px;height:16px;color:var(--muted)}
+#app .drive-me-label,#app .drive-me-account-label{flex:1;min-width:0}
+#app .drive-me-value,#app [data-me-account-status]{color:var(--muted);font-size:clamp(11px,3.1vw,13px);min-width:0}
+#app .drive-me .drive-me-account{min-height:66px}
+#app .drive-me-account>svg:first-child{width:42px;height:42px;padding:9px;border-radius:50%;background:var(--goldy-page-bg,#FAFCFF)}
+#app .drive-me-account-label{display:grid;gap:4px}
+#app [data-me-account-status]{white-space:normal;overflow-wrap:anywhere}
+#app .drive-me-languages:not([hidden]){display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--gh-border,var(--line))}
+#app .drive-me-languages[hidden]{display:none}
+#app .drive-me-languages button{flex:1;min-width:0;white-space:nowrap;background:#fff;color:inherit;border:1px solid var(--gh-border,var(--line));border-radius:7px;padding:6px 2px}
+#app .drive-me-languages button[aria-pressed="true"]{background:var(--ga-selected,var(--goldy-page-bg));font-weight:600}
+#app .drive-me>p.muted{margin:10px 0;font-size:12px;line-height:1.5}
+
+body[data-drive-tab="Me"] .goldy-drive-search-row{display:none!important}
+body[data-drive-tab="Me"][data-goldy-chrome-follow] #app{padding-left:0;padding-right:0;padding-top:0}
+.drive-me-shell{width:100%;position:relative;background-image:var(--drive-home-scene,none);background-position:center top;background-size:cover;background-repeat:no-repeat}
+#drive-shared-home{border:0;width:100%;display:block;min-height:350px;height:clamp(450px,155vw,780px);background:transparent}
+#drive-shared-home[hidden]{display:none}
+#drive-home-fallback{padding:14px;text-align:center}
+.drive-me-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}

@@ -1,0 +1,26 @@
+
+/* Compact native-style, single operation confirmation. */
+dialog.drive-photo-quality{position:fixed;inset:0;margin:auto;width:min(calc(100% - 16px),510px);max-height:calc(100dvh - 24px);box-sizing:border-box;border:0;border-radius:20px;padding:7px 12px 4px;color:var(--gh-ink,#385883);background:#f9fafc;box-shadow:0 8px 35px #0002;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+dialog.drive-photo-quality::backdrop{background:#0004}
+.dpq-handle{width:30px;height:4px;background:#b8bec7;border-radius:5px;margin:0 auto 5px}
+dialog.drive-photo-quality h2{font-size:14px;line-height:1.2;text-align:center;margin:0 0 5px;font-weight:600}
+.dpq-label{display:flex;align-items:baseline;gap:4px;justify-content:space-between;margin:0 0 4px;flex-wrap:wrap}
+.dpq-label b{font-size:11px;font-weight:600}.dpq-label small{font-size:9px;color:#737f8d;line-height:1.2}
+.dpq-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.dpq-options button{min-width:0;min-height:34px;border:1px solid transparent;background:#eef0f4;border-radius:7px;padding:2px 0;line-height:1.15;color:inherit;display:grid;align-content:center;justify-items:center;gap:1px}
+.dpq-options button span{font-size:11px;font-weight:600}.dpq-options button small{font-size:8.5px;white-space:nowrap;color:#6c7887;letter-spacing:-.15px}
+.dpq-options button[aria-pressed=true]{background:#dce7f7;border-color:#aabfdd}
+.dpq-actions{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e3e6eb;margin-top:5px}
+.dpq-actions button{border:0;background:none;border-radius:0;min-height:34px;padding:3px;font-size:12px;color:#647184}
+.dpq-actions button+button{border-left:1px solid #e3e6eb;font-weight:600;color:var(--gh-ink,#3568a9)}
+@media(prefers-color-scheme:dark){dialog.drive-photo-quality{background:#25282e;color:#e2ecfa}.dpq-options button{background:#373b42;color:#e2ecfa}.dpq-options button[aria-pressed=true]{background:#3c5271;border-color:#829ac0}.dpq-options button small,.dpq-label small{color:#c1c8d1}.dpq-actions{border-color:#474d56}.dpq-actions button{color:#b8c4d5}.dpq-actions button+button{border-color:#474d56;color:#b4d0fa}}
+
+/* 20261219-2030: selected quality must be visibly actionable. */
+dialog.drive-photo-quality .dpq-options button[aria-pressed=true]{background:#dce7f7;border-color:#8eadcf;box-shadow:0 0 0 1px #8eadcf inset;color:var(--gh-ink,#385883);font-weight:700}
+@media(prefers-color-scheme:dark){dialog.drive-photo-quality .dpq-options button[aria-pressed=true]{background:#3c5271;border-color:#829ac0;box-shadow:0 0 0 1px #829ac0 inset;color:#e2ecfa}}
+.dpq-options button .dpq-default{font-size:8px;line-height:1;color:#6c7887;font-weight:500}
+
+.dpq-options button[aria-pressed=true] span:first-child{font-weight:700;color:var(--gh-ink,#385883)}
+/* 20261220-0739: opening auto-focus must not ring the Original button; selected blue ring kept. */
+dialog.drive-photo-quality .dpq-options button:not([aria-pressed=true]):focus,
+dialog.drive-photo-quality .dpq-options button:not([aria-pressed=true]):focus-visible{outline:none;border-color:transparent}
