@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f2f0fa">
   <title>Gem · Goldy AI</title>
-  <link rel="stylesheet" href="./gem.css?v=20261224-1927">
-  <style>.gem-shell{--gem-logo:url("./assets/logo-master.jpeg?v=20261224-1927")}</style>
+  <link rel="stylesheet" href="./gem.css?v=20261224-2027">
+  <style>.gem-shell{--gem-logo:url("./assets/logo-master.jpeg?v=20261224-2027")}</style>
 </head>
 <body>
-  <main class="gem-shell" data-preview="true" data-state="chat" data-bound="false" data-task-action="hold_egg" data-egg-phase="idle" data-version="20261224-1927">
+  <main class="gem-shell" data-preview="true" data-state="chat" data-bound="false" data-task-action="hold_egg" data-egg-phase="idle" data-version="20261224-2027">
+    <img class="gem-cloud-bg" src="./assets/cloud-bg.webp?v=20261224-2027" alt="">
     <header class="gem-top">
       <div class="gem-tools left">
         <a class="gem-btn" href="/" aria-label="返回官网">
@@ -25,9 +26,7 @@
 
       <button class="gem-identity" type="button" aria-label="Gem">
         <div class="gem-egg" aria-hidden="true">
-          <i class="piece wing-l"></i>
-          <i class="piece wing-r"></i>
-          <i class="piece shell"></i>
+          <img class="egg-hd-img" src="./assets/winged-egg-hd.webp?v=20261224-2027" alt="">
         </div>
         <strong>Gem</strong>
       </button>
@@ -47,43 +46,31 @@
 
     <section class="gem-body">
       <div class="gem-avatar-layer" aria-hidden="true">
-        <img class="gem-cloud-bg" src="./assets/cloud-bg.webp?v=20261224-1927" alt="">
         <div class="gem-sleep-stage">
-          <img class="gem-avatar-sleep" src="./assets/angel-sleep-cloud.webp?v=20261224-1927" alt="">
+          <img class="gem-avatar-sleep" src="./assets/angel-sleep-cloud.webp?v=20261224-2027" alt="">
           <span class="sleep-wing sleep-wing-l"></span>
           <span class="sleep-wing sleep-wing-r"></span>
           <span class="sleep-halo-glow"></span>
         </div>
-        <!-- Step 1: Arms-down floating angel (independent wings + blink + halo) -->
-        <div class="gem-avatar gem-avatar-layered" aria-hidden="true">
-          <img class="cg-layer cg-wing-l" src="./assets/angel-arms-down-cg-wing-l.webp?v=20261224-1927" alt="">
-          <img class="cg-layer cg-wing-r" src="./assets/angel-arms-down-cg-wing-r.webp?v=20261224-1927" alt="">
-          <img class="cg-layer cg-body" src="./assets/angel-arms-down-cg-body.webp?v=20261224-1927" alt="">
-          <span class="cg-blink cg-blink-l"></span>
-          <span class="cg-blink cg-blink-r"></span>
-          <span class="cg-halo-shimmer"></span>
+        <!-- Active / holding-egg angel (bright silky 3D CG matching sleep standby & sky) -->
+        <div class="gem-avatar gem-avatar-hold-egg gem-hold-layered" aria-hidden="true">
+          <img class="cg-layer cg-hold-wing-l" src="./assets/angel-hold-egg-wing-l.webp?v=20261224-2027" alt="">
+          <img class="cg-layer cg-hold-wing-r" src="./assets/angel-hold-egg-wing-r.webp?v=20261224-2027" alt="">
+          <img class="cg-layer cg-hold-body" src="./assets/angel-hold-egg-body.webp?v=20261224-2027" alt="">
+          <span class="hold-blink hold-blink-l"></span>
+          <span class="hold-blink hold-blink-r"></span>
         </div>
-        <!-- Step 2: Cupping empty hand ready to catch egg -->
-        <div class="gem-avatar-cup gem-avatar-layered" aria-hidden="true">
-          <img class="cg-layer cg-wing-l" src="./assets/angel-hover-cg-wing-l.webp?v=20261224-1927" alt="">
-          <img class="cg-layer cg-wing-r" src="./assets/angel-hover-cg-wing-r.webp?v=20261224-1927" alt="">
-          <img class="cg-layer cg-body" src="./assets/angel-hover-cg-body.webp?v=20261224-1927" alt="">
-          <span class="cg-blink cg-blink-l"></span>
-          <span class="cg-blink cg-blink-r"></span>
-          <span class="cg-halo-shimmer"></span>
-        </div>
-        <img class="gem-avatar-hold-egg" src="./assets/angel-hold-egg-transparent.webp?v=20261224-1927" alt="">
       </div>
       <div class="gem-chat" aria-live="polite" role="log">
-        <p class="gem-greeting" data-greeting>你好呀！我是 Gem ✨&#10;欢迎先体验我的界面和动作。</p>
+        <p class="gem-greeting" data-greeting>你好呀！我是 Gem ✨&#10;界面体验已开放，Gemini 与统一语音尚未接通。</p>
         <div class="gem-onboard-card" data-onboard-card>
-          <p class="gem-onboard-text" data-onboard-text>界面已开放体验，Gemini 聊天与统一语音尚未接通。此处不会向 AI 发送消息，也无需再次授权。</p>
+          <p class="gem-onboard-text" data-onboard-text>当前为界面体验，Gemini 与统一语音尚未接通，不会发送消息或要求重新授权。</p>
           <div class="gem-onboard-btns">
-            <button type="button" class="gem-btn-gold" data-onboard-auth>查看官网账号中心</button>
+            <button type="button" class="gem-btn-gold" data-onboard-auth>打开官网账号与 Gemini 授权</button>
             <a class="gem-onboard-link" href="/">返回官网首页 ↗</a>
           </div>
         </div>
-        <p class="gem-version">Gem · 20261224-1927</p>
+        <p class="gem-version">Gem · 20261224-2027</p>
       </div>
     </section>
 
@@ -102,6 +89,20 @@
       </button>
     </form>
 
+    <nav class="gem-bottom-nav" aria-label="底部菜单">
+      <button type="button" class="gem-nav-btn" data-nav-history aria-label="历史对话">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span>历史</span>
+      </button>
+      <button type="button" class="gem-nav-egg-btn" data-egg-menu aria-label="Gem 菜单">
+        <img class="nav-egg-hd" src="./assets/winged-egg-hd.webp?v=20261224-2027" alt="Gem">
+      </button>
+      <button type="button" class="gem-nav-btn" data-nav-settings aria-label="设置与状态">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>菜单</span>
+      </button>
+    </nav>
+
     <!-- State / Settings Panel -->
     <div class="gem-panel" hidden>
       <div class="gem-panel-sec">
@@ -117,7 +118,7 @@
         <button type="button" data-task-action="hold_egg" data-egg-phase="idle" aria-pressed="true">动作 B · 飞起互动顶部蛋蛋</button>
       </div>
       <div class="gem-panel-sec">
-        <button type="button" class="gem-bind-trigger" data-auth-open>官网账号与授权状态…</button>
+        <button type="button" class="gem-bind-trigger gem-btn-gold" data-auth-open>🔑 绑定 Gemini 账号 / 密钥…</button>
       </div>
     </div>
 
@@ -132,21 +133,32 @@
 
     <!-- Host Account & Unified Gemini Authorization Status Dialog (no standalone key storage) -->
     <div class="gem-modal-backdrop" data-auth-modal hidden>
-      <div class="gem-modal" role="dialog" aria-modal="true" aria-label="官网账号与 Gemini 授权">
+      <div class="gem-modal" role="dialog" aria-modal="true" aria-label="绑定 Gemini 账号与密钥">
         <div class="gem-modal-head">
-          <strong>官网账号与 Gemini 授权</strong>
+          <strong>🔑 绑定 Gemini 账号 / 密钥</strong>
           <button type="button" data-auth-close aria-label="关闭">✕</button>
         </div>
-        <p class="gem-modal-desc">Gem 是官网内部模块。本版仅开放界面体验；统一账号、Gemini 与语音接入将在后续完成，不另建授权和缓存。</p>
-        <div class="gem-modal-status" data-auth-status>当前状态：界面体验 · 后台未接通</div>
+        <p class="gem-modal-desc">官网统一 Gemini 接口尚未接通。当前不会发送消息到 Gemini，也不单独保存密钥。</p>
+        <div class="gem-modal-status" data-auth-status>当前状态：未连接</div>
         <div class="gem-byok-actions">
-          <button type="button" class="gem-btn-gold" data-auth-launch>查看官网账号中心</button>
-          <a class="gem-onboard-link" href="/">返回官网首页</a>
+          <button type="button" class="gem-btn-gold" data-auth-launch>前往官网绑定 Gemini 密钥</button>
+        </div>
+        <div class="gem-modal-links">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">免费获取 Gemini API Key ↗</a>
+          <button type="button" data-copy-prompt>复制「问 Gemini 获取步骤」提示词</button>
         </div>
       </div>
     </div>
   </main>
 
-  <script defer src="./gem.js?v=20261224-1927"></script>
+  <script defer src="./jm-core/jm-config.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-model-runner.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-rule-engine.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-learning-store.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-memory-actions.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-brain.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-hybrid-bridge.js?v=20261224-2027"></script>
+  <script defer src="./jm-core/jm-benchmark.js?v=20261224-2027"></script>
+  <script defer src="./gem.js?v=20261224-2027"></script>
 </body>
 </html>

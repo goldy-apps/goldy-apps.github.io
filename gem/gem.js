@@ -133,7 +133,13 @@ function clear(){
   abort();
   chat.querySelectorAll('.gem-msg,.gem-msg-wrap').forEach(x=>{if(!x.querySelector?.('[data-greeting]'))x.remove()});
   syncOnboardCard();state('chat');
-  notice.textContent=preview?t('界面体验 · AI 尚未接通 · 不发送消息','UI preview · AI not connected · no messages sent'):t('Gemini 聊天尚未接通','Gemini chat is not connected');
+  
+// Bottom menu bar (always visible) + 200% HD egg menu trigger
+q('[data-nav-history]')?.addEventListener('click',()=>{q('[data-history]')?.click?.()});
+q('[data-nav-settings]')?.addEventListener('click',()=>{if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
+q('[data-egg-menu]')?.addEventListener('click',()=>{pulseEgg();if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
+
+notice.textContent=preview?t('界面体验 · AI 尚未接通 · 不发送消息','UI preview · AI not connected · no messages sent'):t('Gemini 聊天尚未接通','Gemini chat is not connected');
 }
 async function submit(){
   const text=input.value.trim();if(!text||send.disabled)return;
@@ -226,16 +232,16 @@ q('[data-history]')?.addEventListener('click',()=>{
 });
 q('[data-history-close]')?.addEventListener('click',()=>{if(histPanel)histPanel.hidden=true});
 q('[data-memory]')?.addEventListener('click',()=>{if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
-q('[data-attach]')?.addEventListener('click',()=>{if(notice)notice.textContent=t('附件尚未接通；目前只能体验界面','Attachments not connected; UI preview only')});
-q('[data-voice]')?.addEventListener('click',()=>{if(notice)notice.textContent=t('语音输入尚未接通；目前只能体验界面','Voice input not connected; UI preview only')});
+q('[data-attach]')?.addEventListener('click',()=>{if(notice)notice.textContent=t('附件功能尚未接通，当前仅支持文字对话','Attachments not connected yet; text only')});
+q('[data-voice]')?.addEventListener('click',()=>{if(notice)notice.textContent=t('语音输入尚未接通，当前仅支持文字对话','Voice input not connected yet; text only')});
 q('[data-lang]')?.addEventListener('click',()=>{
   const nextZh=!(document.documentElement.lang||'').startsWith('zh');
   document.documentElement.lang=nextZh?'zh-CN':'en';
   const g=q('[data-greeting]');
-  if(g)g.textContent=nextZh?'你好呀！我是 Gem ✨\n欢迎先体验我的界面和动作。':"Hi there! I'm Gem ✨\nEnjoy a first look at my interface and animations.";
+  if(g)g.textContent=nextZh?'你好呀！我是 Gem ✨\n我会直接复用官网已有的账号、Gemini 授权和统一语音组件，不另建授权或缓存。':"Hi there! I'm Gem ✨\nI reuse the main site's existing account, Gemini authorization, and unified voice component.";
   if(input)input.placeholder=nextZh?'给 Gem 发消息…':'Message Gem...';
   const ot=q('[data-onboard-text]');
-  if(ot)ot.textContent=nextZh?'界面已开放体验，Gemini 聊天与统一语音尚未接通。此处不会向 AI 发送消息，也无需再次授权。':'UI preview is ready. Gemini chat and unified voice are not connected; no messages are sent to AI and no repeat authorization is needed.';
+  if(ot)ot.textContent=nextZh?'当前尚未检测到官网统一 Gemini 授权。请通过官网账号中心完成登录与授权后开始对话：':'Unified site Gemini authorization not detected yet. Sign in and authorize in the main site account center:';
   syncAuthStatus();
 });
 
@@ -266,6 +272,12 @@ q('[data-onboard-auth]')?.addEventListener('click',openUnifiedAuth);
 q('[data-auth-open]')?.addEventListener('click',()=>{if(panel)panel.hidden=true;if(authModal)authModal.hidden=false;syncAuthStatus()});
 q('[data-auth-close]')?.addEventListener('click',()=>{if(authModal)authModal.hidden=true});
 q('[data-auth-launch]')?.addEventListener('click',openUnifiedAuth);
+
+q('[data-copy-prompt]')?.addEventListener('click',async()=>{
+  const prompt='请用简单步骤告诉我如何在 Google AI Studio 免费申请一个 Gemini API Key（不要让我把真实密钥发回聊天窗口）。';
+  try{await navigator.clipboard.writeText(prompt);if(notice)notice.textContent=t('已复制提问提示词','Prompt copied')}catch{}
+});
+
 authModal?.addEventListener('click',(e)=>{if(e.target===authModal)authModal.hidden=true});
 
 // Attach Speak/Copy/Share bar to initial greeting bubble too

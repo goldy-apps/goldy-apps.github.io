@@ -30,7 +30,7 @@ body{
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  background:var(--gem-bg);
+  background:#7da6e8;
 }
 @media (min-width:520px){
   .gem-shell{
@@ -53,8 +53,8 @@ body{
   position:relative;
   z-index:4;
   border-bottom:1px solid var(--gem-divider);
-  background:rgba(242,240,250,0.9);
-  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(8px);
 }
 .gem-tools{display:flex;align-items:center;gap:2px;min-width:0}
 .gem-tools.right{justify-content:flex-end}
@@ -78,7 +78,6 @@ body{
 .gem-egg{
   position:relative;width:68px;aspect-ratio:280/145;
   animation:gem-float 3.8s ease-in-out infinite;
-  filter:drop-shadow(0 2px 6px rgba(206,162,74,0.38));
   --hue:0deg;
 }
 .gem-egg .piece{
@@ -103,7 +102,7 @@ body{
 .gem-identity strong{font-size:12.5px;font-weight:600;margin-top:2px;letter-spacing:.2px}
 
 .gem-body{
-  position:relative;flex:1;min-height:0;isolation:isolate;
+  position:relative;z-index:1;flex:1;min-height:0;isolation:isolate;
   display:flex;flex-direction:column;overflow:hidden;
 }
 .gem-avatar-layer{
@@ -126,7 +125,8 @@ body{
 }
 /* Cloud sky background stays softly visible in ALL states (separated from sleeping angel!) */
 .gem-cloud-bg{
-  object-fit:cover;opacity:.45;
+  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  object-fit:cover;object-position:center;opacity:.62;
   animation:cloud-drift 18s ease-in-out infinite;
 }
 /* Sleeping angel ONLY visible in sleep standby — transparent RGBA cutout over bright sky */
@@ -151,7 +151,7 @@ body{
 }
 .gem-shell[data-state=sleep] .gem-cloud-bg{opacity:.78}
 .gem-shell[data-state=sleep] .gem-sleep-stage{
-  opacity:.92;
+  opacity:.2;
   animation:sleep-float 6.4s ease-in-out infinite, sleep-micro-sway 9s ease-in-out infinite;
 }
 .gem-shell[data-state=sleep] .sleep-wing-l{
@@ -490,3 +490,75 @@ body{
 }
 .gem-shell[data-egg-phase=hold] .gem-egg{opacity:0!important;transform:translateY(-10px) scale(.82)}
 @media(prefers-reduced-motion:reduce){.gem-avatar-cup{animation:none!important;transition:none!important}}
+
+/* Crisp HD transparent RGBA winged galaxy egg (replaces low-res clip-path slice; zero drop-shadow) */
+.gem-egg .egg-hd-img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:hue-rotate(var(--hue));transition:filter .7s ease;
+  pointer-events:none;user-select:none;
+}
+
+/* Hold-egg angel: independent gentle wing flutter + natural soft eyelid blink (face & egg stay crisp) */
+.gem-hold-layered{
+  position:relative;aspect-ratio:3 / 4;
+  width:min(90%,380px);height:auto;max-height:86%;
+}
+.cg-hold-wing-l{transform-origin:38% 24%;animation:hold-wing-flap-l 3.6s ease-in-out infinite}
+.cg-hold-wing-r{transform-origin:60% 24%;animation:hold-wing-flap-r 3.6s ease-in-out infinite}
+@keyframes hold-wing-flap-l{
+  0%,100%{transform:rotate(0deg) scaleX(1)}
+  50%{transform:rotate(-3.2deg) scaleX(.97)}
+}
+@keyframes hold-wing-flap-r{
+  0%,100%{transform:rotate(0deg) scaleX(1)}
+  50%{transform:rotate(3.2deg) scaleX(.97)}
+}
+.hold-blink{
+  position:absolute;width:4.0%;height:1.8%;border-radius:50%;
+  transform:translate(-50%,-50%) scaleY(0);
+  pointer-events:none;opacity:0;
+  transform-origin:center 22%;
+  box-shadow:inset 0 -1.3px 0 rgba(92,62,56,0.72);
+  animation:cg-eye-blink 4.6s ease-in-out infinite;
+}
+.hold-blink-l{left:47.0%;top:15.8%;background:rgb(236,198,178)}
+.hold-blink-r{left:53.6%;top:15.2%;background:rgb(232,194,174)}
+@media(prefers-reduced-motion:reduce){
+  .cg-hold-wing-l,.cg-hold-wing-r,.hold-blink{animation:none!important}
+}
+
+/* 200% enlarged HD egg in top bar & always-visible bottom menu bar */
+.gem-top{grid-template-columns:1fr minmax(92px,136px) 1fr}
+.gem-egg{width:min(136px,32vw);aspect-ratio:280/175}
+.gem-composer{padding-bottom:6px}
+.gem-bottom-nav{
+  position:relative;z-index:4;flex:none;
+  display:flex;align-items:center;justify-content:space-around;
+  padding:4px 18px max(10px,env(safe-area-inset-bottom,0px));
+  background:rgba(255,255,255,0.28);
+  backdrop-filter:blur(10px);
+  border-top:1px solid rgba(255,255,255,0.42);
+}
+.gem-nav-btn{
+  border:0;background:none;color:var(--gem-ink);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font:11px/1.2 inherit;padding:4px 12px;border-radius:12px;
+}
+.gem-nav-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.gem-nav-egg-btn{
+  border:0;background:none;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  width:116px;height:68px;margin-top:-18px;
+  transition:transform .2s ease;
+}
+.gem-nav-egg-btn:active{transform:scale(.94)}
+.nav-egg-hd{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:hue-rotate(var(--egg-hue,0deg));transition:filter .7s ease;
+  pointer-events:none;user-select:none;
+}
+.gem-shell[data-state=thinking] .nav-egg-hd{--egg-hue:45deg}
+.gem-shell[data-state=work] .nav-egg-hd{--egg-hue:155deg}
+.gem-shell[data-state=reminder] .nav-egg-hd{--egg-hue:190deg}
+.gem-shell[data-state=sleep] .nav-egg-hd{--egg-hue:300deg}
+.gem-shell[data-state=chat] .nav-egg-hd{--egg-hue:0deg}
