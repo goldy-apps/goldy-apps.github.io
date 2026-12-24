@@ -562,3 +562,15 @@ body{
 .gem-shell[data-state=reminder] .nav-egg-hd{--egg-hue:190deg}
 .gem-shell[data-state=sleep] .nav-egg-hd{--egg-hue:300deg}
 .gem-shell[data-state=chat] .nav-egg-hd{--egg-hue:0deg}
+
+[data-gemini-form]{display:grid;gap:8px}
+[data-gemini-form][hidden],[data-gemini-unbind][hidden],[data-auth-login][hidden]{display:none!important}
+#gemini-key{font-size:16px;box-sizing:border-box}
+.gem-key-consent{display:flex;align-items:center;gap:8px;font-size:12px}
+.gem-key-consent input{width:auto;flex:none}
+.gem-modal .gem-byok-actions{flex-direction:column}
+
+/* Full in-app settings page, no overlay dialog or website redirect. */
+[data-auth-modal]:not([hidden]){position:absolute;inset:0;display:block;padding:0;background:#fffdf8;backdrop-filter:none;overflow:auto;z-index:30}
+.gem-key-page{max-width:none;box-sizing:border-box;width:100%;min-height:100%;border:0;border-radius:0;box-shadow:none;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:transparent}
+.gem-key-page .gem-modal-head{min-height:44px}

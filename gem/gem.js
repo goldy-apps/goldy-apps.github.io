@@ -131,14 +131,9 @@ function abort(){generation++;safeClear(idleTimer);safeClear(wakeTimer);safeClea
 function syncOnboardCard(){const bound=verifiedCaps.has('text');root.dataset.bound=String(bound);const oc=q('[data-onboard-card]');if(oc)oc.hidden=bound||preview}
 function clear(){
   abort();
-  chat.querySelectorAll('.gem-msg,.gem-msg-wrap').forEach(x=>{if(!x.querySelector?.('[data-greeting]'))x.remove()});
+  chat.querySelectorAll('.gem-msg,.gem-msg-wrap').forEach(x=>{if(!x.querySelector?.('[data-greeting]')&&!x.matches?.('[data-greeting]'))x.remove()});
   syncOnboardCard();state('chat');
   
-// Bottom menu bar (always visible) + 200% HD egg menu trigger
-q('[data-nav-history]')?.addEventListener('click',()=>{q('[data-history]')?.click?.()});
-q('[data-nav-settings]')?.addEventListener('click',()=>{if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
-q('[data-egg-menu]')?.addEventListener('click',()=>{pulseEgg();if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
-
 notice.textContent=preview?t('界面体验 · AI 尚未接通 · 不发送消息','UI preview · AI not connected · no messages sent'):t('Gemini 聊天尚未接通','Gemini chat is not connected');
 }
 async function submit(){
@@ -156,7 +151,7 @@ async function submit(){
     if(typeof result?.text!=='string'||!result.text.trim())throw Error('Invalid reply');
     append(result.text);
   }catch(err){
-    if(token===generation&&!aborter.signal.aborted)append(t('消息未得到确认，请检查连接。','No confirmed response. Check connection.'),'note');
+    if(token===generation&&!aborter.signal.aborted)append(authErrors[err.code]||t('消息未得到确认，请检查连接。','No confirmed response. Check connection.'),'note');
   }finally{
     if(token===generation){controller=null;state('chat');update()}
   }
@@ -219,6 +214,12 @@ window.GoldyGem=Object.freeze({
 
 // ---- 9:20 UI Controls (history drawer, bilingual toggle, host auth status dialog) ----
 const histPanel=q('.gem-history-panel'), histList=q('[data-history-list]');
+// Bottom menu bar (always visible) + 200% HD egg menu trigger
+q('[data-nav-history]')?.addEventListener('click',()=>{q('[data-history]')?.click?.()});
+q('[data-nav-settings]')?.addEventListener('click',()=>{if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
+q('[data-egg-menu]')?.addEventListener('click',()=>{pulseEgg();if(histPanel)histPanel.hidden=true;if(panel)panel.hidden=!panel.hidden});
+
+
 q('[data-history]')?.addEventListener('click',()=>{
   if(!histPanel)return;
   if(panel)panel.hidden=true;
@@ -247,7 +248,7 @@ q('[data-lang]')?.addEventListener('click',()=>{
 
 const authModal=q('[data-auth-modal]'), authStatus=q('[data-auth-status]');
 function syncAuthStatus(){
-  if(!authStatus)return;
+  if(!authStatus||!authModal?.hidden)return;
   if(preview){authStatus.textContent=t('当前状态：界面体验 · 后台未接通','Status: UI preview · backend not connected');syncOnboardCard();return;}
   const ok=verifiedCaps.has('text')&&Boolean(session?.uid);
   const voiceOk=hasGoldyAudio();
@@ -258,27 +259,42 @@ function syncAuthStatus(){
   authStatus.classList?.toggle('ok',ok);
   syncOnboardCard();
 }
-function openUnifiedAuth(){
-  if(preview){location.href='/me/';return;}
-  if(panel)panel.hidden=true;
-  if(authModal)authModal.hidden=true;
-  const opener=window.GoldyGeminiAuth?.open||window.GoldyAccount?.openSettings||window.GoldyAccount?.open;
-  if(typeof opener==='function'){
-    try{opener();return}catch{}
-  }
-  if(notice)notice.textContent=t('未检测到官网统一授权弹窗，请返回官网账号中心完成授权','Main site auth dialog unavailable; open the site account center');
+const bindForm=q('[data-gemini-form]'),apiKey=q('#gemini-key'),consent=q('[data-gemini-consent]'),unbind=q('[data-gemini-unbind]'),login=q('[data-auth-login]');
+const authErrors={authentication_required:'请先登录原 Goldy Account，并验证邮箱。',gemini_not_enabled:'统一后台尚未开放，暂不能绑定。',provider_key_rejected:'Google 拒绝了该密钥，请检查密钥。',provider_model_unavailable:'该项目暂不能使用指定模型。',provider_quota:'Google 项目额度已用完或暂时限流。',daily_limit:'今日 GEM 协作次数已达上限。',binding_changed:'绑定状态发生变化，请刷新状态。',account_changed:'账号已切换，操作已取消。'};
+let authSeq=0, authBusy=false;
+function showAuth(message){authStatus.textContent=message;}
+async function refreshBinding(){
+ const seq=++authSeq,u=window.GoldyAccount?.state?.(),uid=u?.uid;apiKey.value='';consent.checked=false;
+ bindForm.hidden=false;unbind.hidden=true;login.hidden=!!uid;apiKey.disabled=!uid;consent.disabled=!uid;q('[data-gemini-bind]').disabled=true;
+ if(!uid){showAuth(t('请登录原 Goldy Account','Sign in to your Goldy Account'));return;}
+ showAuth(t('正在读取统一绑定…','Checking binding…'));
+ try{
+  const r=await window.GoldyGeminiAuth.status();
+  if(seq!==authSeq||window.GoldyAccount?.state?.()?.uid!==uid)return;
+  showAuth(r.bound?t('已绑定 · '+r.model,'Connected · '+r.model):t('尚未绑定 · '+r.model,'Not linked · '+r.model));
+  bindForm.hidden=r.bound;unbind.hidden=!r.bound;q('[data-gemini-bind]').disabled=false;
+ }catch(e){if(seq===authSeq)showAuth(authErrors[e.code]||t('后台暂不可用，请稍后重试。','Backend unavailable. Try later.'))}
 }
+function openUnifiedAuth(){if(panel)panel.hidden=true;authModal.hidden=false;void refreshBinding()}
+function closeAuth(){authModal.hidden=true;apiKey.value='';consent.checked=false;authSeq++}
+bindForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(authBusy||!consent.checked)return;const key=apiKey.value.trim();apiKey.value='';authBusy=true;q('[data-gemini-bind]').disabled=true;
+ try{await window.GoldyGeminiAuth.bind(key,true);await refreshBinding()}catch(e){showAuth(authErrors[e.code]||'绑定未确认，请稍后重试。')}
+ finally{authBusy=false;q('[data-gemini-bind]').disabled=false}
+});
+unbind.addEventListener('click',async()=>{if(authBusy)return;authBusy=true;unbind.disabled=true;try{await window.GoldyGeminiAuth.unbind();await refreshBinding()}catch(e){showAuth(authErrors[e.code]||'解除绑定未确认，请重试。')}finally{authBusy=false;unbind.disabled=false}});
 q('[data-onboard-auth]')?.addEventListener('click',openUnifiedAuth);
-q('[data-auth-open]')?.addEventListener('click',()=>{if(panel)panel.hidden=true;if(authModal)authModal.hidden=false;syncAuthStatus()});
-q('[data-auth-close]')?.addEventListener('click',()=>{if(authModal)authModal.hidden=true});
-q('[data-auth-launch]')?.addEventListener('click',openUnifiedAuth);
-
+q('[data-auth-open]')?.addEventListener('click',openUnifiedAuth);
+q('[data-auth-close]')?.addEventListener('click',closeAuth);
+window.addEventListener('goldy:gemini-state',()=>{void syncHostAccount({force:true})});
+window.addEventListener('goldy:account-state',()=>{if(!authModal.hidden)void refreshBinding()});
+if(new URLSearchParams(location.search).get('settings')==='gemini')openUnifiedAuth();
 q('[data-copy-prompt]')?.addEventListener('click',async()=>{
   const prompt='请用简单步骤告诉我如何在 Google AI Studio 免费申请一个 Gemini API Key（不要让我把真实密钥发回聊天窗口）。';
   try{await navigator.clipboard.writeText(prompt);if(notice)notice.textContent=t('已复制提问提示词','Prompt copied')}catch{}
 });
 
-authModal?.addEventListener('click',(e)=>{if(e.target===authModal)authModal.hidden=true});
+authModal?.addEventListener('click',(e)=>{if(e.target===authModal)closeAuth()});
 
 // Attach Speak/Copy/Share bar to initial greeting bubble too
 const greetEl=q('[data-greeting]');
@@ -290,7 +306,7 @@ if(greetEl&&greetEl.parentNode===chat){
 // ---- Sync strictly with main website's existing Goldy Account & Unified Gemini Authorization ----
 let accountUid=null, accountVer=0, syncSeq=0;
 async function syncHostAccount(detail){
-  const src=detail!=null?detail:(window.GoldyAccount?.getState?.()||null);
+  const src=detail?.user||detail?.uid?detail:window.GoldyAccount?.state?.()||null;
   const nextUid=src?.user?.uid||src?.uid||null;
   const nextVer=Number.isSafeInteger(detail?.version)?detail.version:(accountVer+1);
   if(nextUid===accountUid&&accountVer>0&&!detail?.force&&Number.isSafeInteger(detail?.version)&&nextVer===accountVer&&verifiedCaps.has('text'))return;
@@ -298,7 +314,7 @@ async function syncHostAccount(detail){
   abort();
   accountUid=nextUid;accountVer=nextVer;
   window.GoldyGem.unbindProvider();
-  if(preview||!nextUid)return;
+  if(preview||!nextUid){if(!authModal?.hidden)void refreshBinding();return;}
   const authApi=window.GoldyGeminiAuth;
   let hostAdapter=null;
   try{
@@ -326,8 +342,9 @@ if(typeof window!=='undefined'&&window.addEventListener){
 
 // Boot: fail closed until host website provides verified account + unified Gemini adapter
 if(!preview){
-  const initialAcc=window.GoldyAccount?.getState?.()||null;
-  if(initialAcc?.user?.uid){syncHostAccount(initialAcc)}
+  const initialAcc=window.GoldyAccount?.state?.()||null;
+  if(initialAcc?.uid){syncHostAccount(initialAcc)}
+  window.GoldyAccount?.whenReady?.().then(()=>syncHostAccount(null)).catch(()=>{});
 }
 
 notice.textContent=preview?t('界面体验 · AI 尚未接通 · 不发送消息','UI preview · AI not connected · no messages sent'):t('Gemini 聊天尚未接通','Gemini chat is not connected');
