@@ -1,8 +1,8 @@
 {
   "owner": "goldy-apps/goldy-apps.github.io",
   "module": "GA-ME",
-  "version": "20261217-1129",
-  "status": "website master ownership confirmed; first website migration, runtime and device acceptance pending; do not migrate other apps yet",
+  "version": "20261225-2157",
+  "status": "GA-ME candidate: backup destinations default preferred, explicit opt-outs preserved, preference toggles update in place; no cloud activation; device acceptance pending",
   "page": "/me/",
   "styles": [
     "/common-code/profile/current/goldy-personal-center.css"
@@ -11,7 +11,7 @@
     "/common-code/profile/current/goldy-personal-center.js"
   ],
   "websiteAdapter": "/me/website-profile-adapter.js",
-  "api": "GoldyPersonalCenter.mount(host,{app,lang,user,brand,officialStatus,actions})",
+  "api": "GoldyPersonalCenter.mount(host,{app,lang,user,brand,officialStatus,personalStatus,actions})",
   "source": {
     "repo": "goldy-apps/english",
     "commit": "2ad44ef9fe74e41650ec7f68ab8968a0a7908c6f",
@@ -23,5 +23,5 @@
   "dependencies": "Existing official common chrome loader; no change to GA-ACCOUNT, GA-SETTINGS or other modules.",
   "updateMode": "follow-approved-current after website acceptance",
   "legacy": "English and all other apps unchanged in this migration.",
-  "cloud": "Preference-only; AWS, R2, Drive backup, 7-day deletion and third-party API not activated."
+  "cloud": "Preference-only; local always on; official and personal preferences default on unless stored false. No new authorization, upload, migration, deletion or cloud activation; seven-day backup rules remain planned."
 }
