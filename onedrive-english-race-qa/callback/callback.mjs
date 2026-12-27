@@ -1,1 +1,0 @@
-import {ENDPOINT} from '../config.mjs';import {createOneDriveClient} from '../client.mjs';const out=document.getElementById('status');try{if(!ENDPOINT)throw Error();const r=await createOneDriveClient({endpoint:ENDPOINT}).finish();out.textContent=r.bound?'已确认独立测试账号绑定；未上传文件。':'未确认绑定。'}catch{out.textContent='未确认绑定。'}
