@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 if(window.GoldyGeminiAuth)return;
-const endpoint='https://goldy-apps-mcp.onrender.com/ai/gemini';
+const endpoint='https://goldy-gemini-gateway-374148900270.asia-southeast1.run.app/ai/gemini';
 let owner=null,epoch=0,record=null,active=null;
 const account=()=>window.GoldyAccount?.state?.()||null;
 const sync=()=>{const uid=account()?.uid||null;if(uid!==owner){owner=uid;epoch++;record=null;active?.abort();active=null}return uid};
